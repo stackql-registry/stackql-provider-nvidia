@@ -263,6 +263,11 @@ async function handle(req, res, log) {
     return send(res, 200, { functions: all });
   }
   if (m === 'GET' && p === '/v2/nvcf/functions/ids') return send(res, 200, { functionIds: [...state.functions.keys()] });
+  // NVCF 2.266.5: the function versions the token can invoke (ACTIVE or DEGRADING)
+  if (m === 'GET' && p === '/v2/nvcf/invocable/functions/versions/ids') {
+    const all = [...state.functions.values()].flatMap((versions) => [...versions.values()]);
+    return send(res, 200, { functions: all.filter((f) => f.status === 'ACTIVE' || f.status === 'DEGRADING').map((f) => ({ id: f.id, versionId: f.versionId })) });
+  }
   if (m === 'POST' && p === '/v2/nvcf/functions') {
     if (!body?.name || !body?.inferenceUrl) return send(res, 400, { type: 'about:blank', title: 'Bad Request', detail: 'name and inferenceUrl are required' });
     const id = newId('fn');

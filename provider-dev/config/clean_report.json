@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-16",
+  "generated": "2026-12-16",
   "sources": {
     "ngc_kas.json": {
       "openapi": "3.0.1",
@@ -41,15 +41,15 @@
       "servers": [
         "https://api.ngc.nvidia.com"
       ],
-      "paths": 228,
+      "paths": 234,
       "fixes": [
         {
           "rule": "gateway-v2-path-prefix",
-          "note": "225 path(s) rewritten /v1/ -> /v2/; servers [{\"description\":\"Generated server url - production\",\"url\":\"https://models.ngc.nvidia.com\",\"x-internal\":true}] -> https://api.ngc.nvidia.com (the public gateway serving the definition)"
+          "note": "231 path(s) rewritten /v1/ -> /v2/; servers [{\"description\":\"Generated server url - production\",\"url\":\"https://models.ngc.nvidia.com\",\"x-internal\":true}] -> https://api.ngc.nvidia.com (the public gateway serving the definition)"
         },
         {
           "rule": "snake-case-path-params",
-          "note": "205 path key(s) and 962 path parameter name(s) converted to snake_case"
+          "note": "211 path key(s) and 983 path parameter name(s) converted to snake_case"
         },
         {
           "rule": "inject-sdk-operations",
@@ -57,7 +57,7 @@
         },
         {
           "rule": "inject-sdk-responses",
-          "note": "27 SDK data classes added to components.schemas (ngcsdk 4.36.6); 200 responses injected on 0 response-less operations (0 of them declared an untyped 2xx; 0 on the bare Response envelope): "
+          "note": "27 SDK data classes added to components.schemas (ngcsdk 4.36.6); 200 responses injected on 6 response-less operations (0 of them declared an untyped 2xx; 6 on the bare Response envelope): Response x6"
         }
       ],
       "notes": [
@@ -68,11 +68,11 @@
     "nvcf_openapi.json": {
       "openapi": "3.1.0",
       "title": "Cloud Functions",
-      "version": "2.261.2",
+      "version": "2.266.5",
       "servers": [
         "https://api.nvcf.nvidia.com"
       ],
-      "paths": 37,
+      "paths": 38,
       "fixes": [
         {
           "rule": "snake-case-path-params",

@@ -139,6 +139,9 @@ try {
   check('nvcf functions list ($.functions)', r.rows && r.rows.length === 1 && r.rows[0].id === FUNCTION_ID && r.rows[0].status === 'ACTIVE', r.err || JSON.stringify(r.rows));
   r = await runSql('SELECT function_id FROM nvidia.nvcf_functions.function_ids');
   check('function_ids (scalar list transform -> function_id column)', r.rows && r.rows.length === 1 && r.rows[0].function_id === FUNCTION_ID, r.err || JSON.stringify(r.rows));
+  mark = log.length;
+  r = await runSql('SELECT id, version_id FROM nvidia.nvcf_functions.invocable_functions');
+  check('invocable_functions list ($.functions -> id, version_id; GET /v2/nvcf/invocable/functions/versions/ids)', r.rows && r.rows.length === 1 && r.rows[0].id === FUNCTION_ID && r.rows[0].version_id === VERSION_ID && calls(mark, 'GET', '/v2/nvcf/invocable/functions/versions/ids').length === 1, r.err || JSON.stringify({ rows: r.rows, paths: log.slice(mark).map((e) => e.path) }));
   r = await runSql("SELECT id, name, json_extract(gpus, '$[0].name') AS first_gpu FROM nvidia.nvcf_deployments.cluster_groups");
   check('cluster_groups ($.clusterGroups) with gpus as JSON (the GPU estate query)', r.rows && r.rows.length === 2 && has(r.rows, 'first_gpu', 'L40') && has(r.rows, 'first_gpu', 'H100'), r.err || JSON.stringify(r.rows));
   mark = log.length;

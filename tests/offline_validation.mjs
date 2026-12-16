@@ -58,7 +58,7 @@ const EXPECTED_SERVICES = ['catalog', 'nvcf_deployments', 'nvcf_functions', 'nvc
 const EXPECTED_RESOURCES = {
   catalog: ['artifact_deployment_params', 'artifact_files', 'artifact_specs', 'artifacts', 'collection_artifacts', 'collections', 'csp_deployment_params', 'csp_deployment_params_meta', 'csps', 'gpus', 'helm_chart_versions', 'model_files', 'model_versions', 'models', 'nim_metadata', 'recipe_files', 'recipe_versions', 'recipes', 'resource_files', 'resource_versions', 'resources'],
   nvcf_deployments: ['cluster_groups', 'deployment_gpu_specs', 'deployments', 'recognized_registries', 'registry_credentials', 'telemetries', 'telemetry_secrets', 'vw_gpu_capacity'],
-  nvcf_functions: ['authorizations', 'function_ids', 'function_metadata', 'function_ratelimits', 'function_secrets', 'function_versions', 'functions'],
+  nvcf_functions: ['authorizations', 'function_ids', 'function_metadata', 'function_ratelimits', 'function_secrets', 'function_versions', 'functions', 'invocable_functions'],
   nvcf_invocation: ['assets', 'invocation_status', 'invocations', 'tokens'],
   nvcf_queues: ['queue_positions', 'queues'],
   orgs: ['current_user', 'orgs', 'proto_orgs', 'roles', 'team_invitations', 'team_member_roles', 'team_members', 'teams', 'user_invitations', 'user_roles', 'users'],
@@ -77,7 +77,7 @@ for (const [svc, expected] of Object.entries(EXPECTED_RESOURCES)) {
   resourceTotal += r.rows.length;
   check(`SHOW RESOURCES IN nvidia.${svc} (${expected.length})`, JSON.stringify(names(r.rows)) === JSON.stringify(expected), r.stderr || JSON.stringify(names(r.rows)));
 }
-check('83 resources in total (82 API resources + the vw_gpu_capacity view)', resourceTotal === 83, String(resourceTotal));
+check('84 resources in total (83 API resources + the vw_gpu_capacity view)', resourceTotal === 84, String(resourceTotal));
 
 // org_name server variable: required only when NGC_ORG is unset
 r = await runSql('SHOW METHODS IN nvidia.private_registry.models', NO_ENV);
@@ -132,7 +132,11 @@ check('DESCRIBE vw_gpu_capacity (the view: cluster_group, gpu, instance_type, is
 r = await runSql('SHOW METHODS IN nvidia.nvcf_deployments.vw_gpu_capacity');
 check('vw_gpu_capacity has no required parameters (an unparameterised view)', r.code === 0 && (r.rows || []).every((m) => !(m.RequiredParams || m.required_params)), r.stderr || JSON.stringify(r.rows));
 r = await runSql('DESCRIBE EXTENDED nvidia.catalog.gpus');
-check('DESCRIBE catalog.gpus projects the GPU catalog rows (display_name, pci_device_id, memory_size_gb)', ['display_name', 'pci_device_id', 'memory_size_gb'].every((c) => cols(r.rows).includes(c)) && !cols(r.rows).includes('column_anon'), r.stderr || JSON.stringify(cols(r.rows)));
+// DESCRIBE describes the first SELECT method, whose path parameters include
+// pci_device_id: the omnisdk engine (stackql >= 1.0) keeps a response
+// property's native spelling (pciDeviceId) where its snake alias is already a
+// request parameter of that method; SELECT returns it as pci_device_id
+check('DESCRIBE catalog.gpus projects the GPU catalog rows (display_name, pci_device_id or its native pciDeviceId, memory_size_gb)', ['display_name', 'memory_size_gb'].every((c) => cols(r.rows).includes(c)) && (cols(r.rows).includes('pci_device_id') || cols(r.rows).includes('pciDeviceId')) && !cols(r.rows).includes('column_anon'), r.stderr || JSON.stringify(cols(r.rows)));
 r = await runSql('DESCRIBE EXTENDED nvidia.nvcf_functions.function_ids');
 check('DESCRIBE function_ids (scalar list re-shaped to a function_id column)', JSON.stringify(cols(r.rows)) === JSON.stringify(['function_id']), r.stderr || JSON.stringify(cols(r.rows)));
 r = await runSql('DESCRIBE EXTENDED nvidia.orgs.users');
@@ -140,7 +144,9 @@ check('DESCRIBE orgs.users (email, name, roles)', ['email', 'name', 'roles'].eve
 r = await runSql('DESCRIBE EXTENDED nvidia.orgs.orgs');
 check('DESCRIBE orgs.orgs (name, display_name, id, type)', ['name', 'display_name', 'id', 'type'].every((c) => cols(r.rows).includes(c)), r.stderr || JSON.stringify(cols(r.rows)));
 r = await runSql('DESCRIBE EXTENDED nvidia.nvcf_invocation.invocations');
-check('DESCRIBE invocations is not selectable (EXEC is the surface)', /not supported/i.test(r.stdout + r.stderr), r.stdout);
+// any-sdk answered "not supported"; the omnisdk engine (stackql >= 1.0)
+// answers 'resource "invocations" declares no select verb'
+check('DESCRIBE invocations is not selectable (EXEC is the surface)', /not supported|declares no select verb/i.test(r.stdout + r.stderr), r.stdout + r.stderr);
 
 const failed = results.filter((x) => !x.pass);
 console.log(`\n${results.length - failed.length}/${results.length} passed`);

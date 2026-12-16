@@ -9,7 +9,7 @@ keywords:
   - infrastructure_as_code
   - configuration_as_data
   - cloud inventory
-description: Query, deploy and manage nvidia resources using SQL
+description: "Query, deploy and manage the functions resource in the nvidia nvcf_functions service using SQL"
 custom_edit_url: null
 image: /img/stackql-nvidia-provider-featured-image.png
 ---
@@ -406,7 +406,8 @@ function
     - name: helm_chart_service_name
       value: "{{ helm_chart_service_name }}"
       description: |
-        Helm Chart Service Name is required when helmChart property is specified
+        Helm Chart Service Name is required when helmChart property is specified. It must be
+        a DNS label: letters, digits, and hyphens, starting and ending with a letter or digit.
     - name: inference_port
       value: {{ inference_port }}
       description: |
@@ -423,6 +424,7 @@ function
         priority:
           defaultPriority: {{ defaultPriority }}
           perAccountPriority: "{{ perAccountPriority }}"
+        terminationGracePeriodDuration: "{{ terminationGracePeriodDuration }}"
     - name: models
       description: |
         Optional list of models

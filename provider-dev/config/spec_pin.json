@@ -8,13 +8,13 @@
   "sources": {
     "nvcf_openapi.json": {
       "url": "https://api.nvcf.nvidia.com/v3/openapi",
-      "fetched": "2026-10-16",
-      "sha256": "bee443b36cbc3a62fcc68c265a12795423d33aafcaba0a4c9855688cfb6002f6",
-      "bytes": 200367,
+      "fetched": "2026-12-16",
+      "sha256": "bf92a952c08e776f49e1fe6851ace976eb65bdcac3c2326cc84ab3f89bac5a21",
+      "bytes": 204311,
       "docsPage": "https://docs.nvidia.com/nvcf/api",
       "openapi": "3.1.0",
       "title": "Cloud Functions",
-      "specVersion": "2.261.2",
+      "specVersion": "2.266.5",
       "decision": {
         "canonicalSource": "The OpenAPI Spec link on the NVCF API documentation page (docsPage) resolves to this URL, served by the NVCF API itself. A companion Postman collection is referenced from the same documentation set.",
         "hostSplit": "The spec declares a single server (https://api.nvcf.nvidia.com) but the NVCF documentation (cloud-functions user guide, API page) states the primary domain for function management is api.ngc.nvidia.com and the NVCF domain for function invocation and queue details is api.nvcf.nvidia.com. Hosts are carried per operation group; the per-operation assignment with evidence is recorded in endpoint_inventory.csv.",
@@ -23,9 +23,9 @@
     },
     "ngc_models.json": {
       "url": "https://models.ngc.nvidia.com/v3/openapi",
-      "fetched": "2026-10-16",
-      "sha256": "05d9a1daf1ce36a3373e1ec5da025d9d3b4c76f9d2d5473f044245b328195456",
-      "bytes": 1414466,
+      "fetched": "2026-12-16",
+      "sha256": "02168dfc9b02ef16e324cb134bb6c6e10d9a5825cd23e131b62625bbc19d5ab1",
+      "bytes": 1461163,
       "explorer": "https://docs.ngc.nvidia.com/api/",
       "explorerName": "Private Artifacts (Models) API",
       "openapi": "3.1.0",
@@ -52,6 +52,6 @@
     "derived": "ngc_sdk_schemas.json",
     "derivedSha256": "faa443aa2e6394370b18bab2a7368f8e85a72e56a4f9a87b5d1d41b5337ca3ea",
     "classes": 149,
-    "fetched": "2026-10-16"
+    "fetched": "2026-12-16"
   }
 }

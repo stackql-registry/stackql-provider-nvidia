@@ -6,7 +6,7 @@ The build procedure is the bundled Claude Code skill, [`.claude/skills/stackql-p
 
 ## Positioning
 
-NVIDIA publishes a Go Terraform provider, [`NVIDIA/terraform-provider-ngc`](https://github.com/NVIDIA/terraform-provider-ngc), covering NVCF functions and telemetry endpoints (one resource and one data source each); it reads `NGC_API_KEY`, `NGC_ORG` and `NGC_TEAM`, and this provider uses the same variables. The surface here is generated mechanically from the published NVCF OpenAPI document and the NGC API definitions behind the NGC API explorer: 335 operations across 7 services and 82 resources, plus the `vw_gpu_capacity` view, with response schemas for the registry taken from the `ngcsdk` Python SDK's data classes. The query surfaces that matter: GPU and cluster-group inventory, NVCF function fleet state by deployment specification, function sharing audits, registry and model estate reports, and org membership - the AI infrastructure control plane as data.
+NVIDIA publishes a Go Terraform provider, [`NVIDIA/terraform-provider-ngc`](https://github.com/NVIDIA/terraform-provider-ngc), covering NVCF functions and telemetry endpoints (one resource and one data source each); it reads `NGC_API_KEY`, `NGC_ORG` and `NGC_TEAM`, and this provider uses the same variables. The surface here is generated mechanically from the published NVCF OpenAPI document and the NGC API definitions behind the NGC API explorer: 342 operations across 7 services and 83 resources, plus the `vw_gpu_capacity` view, with response schemas for the registry taken from the `ngcsdk` Python SDK's data classes. The query surfaces that matter: GPU and cluster-group inventory, NVCF function fleet state by deployment specification, function sharing audits, registry and model estate reports, and org membership - the AI infrastructure control plane as data.
 
 ## Design Principles
 
@@ -85,14 +85,14 @@ make split
 
 The split assigns operations to services from the inventory, sets each service's root server (host) and title (`provider-dev/config/service_names.json`), and rebases org-scoped operations: the leading org prefix (`/v2/org/{org_name}`, `/v3/orgs/{org_name}`, `/v2/artifact-registry/org/{org_name}`) is removed from the path and the org path parameter dropped, to be re-attached as a server template in post-processing. Output: `provider-dev/source/<service>.yaml` (committed build artifacts).
 
-495 operations inventoried, 335 mapped (select 157, insert 60, update 42, delete 48, replace 4, exec 24), 160 skipped with reason codes (service-infra 24, internal-admin 34, deprecated-inline 44, superseded-by-v3-twin 4, non-generator-http-verb 7, data-plane-file-transfer 22, non-json-response 4, non-projectable-response 2, legacy-twin 3, duplicate-endpoint-family 15, inbound-webhook-not-client-api 1), 82 resources across 7 services:
+502 operations inventoried, 342 mapped (select 158, insert 60, update 42, delete 48, replace 4, exec 30), 160 skipped with reason codes (service-infra 24, internal-admin 34, deprecated-inline 44, superseded-by-v3-twin 4, non-generator-http-verb 7, data-plane-file-transfer 22, non-json-response 4, non-projectable-response 2, legacy-twin 3, duplicate-endpoint-family 15, inbound-webhook-not-client-api 1), 83 resources across 7 services:
 
 | Service | Resources | Contents |
 |---|---|---|
 | `orgs` | 11 | organizations, teams, users, team members and member roles, role grants, invitations, current user |
-| `private_registry` | 30 | org-scoped artifact metadata: models, resources, recipes, generic artifacts (helm charts, endpoints, blueprints, agents, playbooks, APIs, skills), versions and files, collections, shares, deployment parameters, encryption keys, workflows; `*_by_team` twins |
+| `private_registry` | 30 | org-scoped artifact metadata: models, resources, recipes, generic artifacts (helm charts, endpoints, blueprints, agents, playbooks, APIs, skills, plugins), versions and files, collections, shares, deployment parameters, encryption keys, workflows; `*_by_team` twins |
 | `catalog` | 21 | public artifact metadata reads plus the GPU and cloud service provider catalogs, NIM metadata publishing |
-| `nvcf_functions` | 7 | functions, versions, function ids, metadata, authorizations (sharing grants), secrets, rate limits |
+| `nvcf_functions` | 8 | functions, versions, function ids, invocable function versions, metadata, authorizations (sharing grants), secrets, rate limits |
 | `nvcf_deployments` | 7 (+ 1 view) | deployments and GPU specifications, cluster groups and GPUs, registry credentials, telemetries; `vw_gpu_capacity` |
 | `nvcf_queues` | 2 | queue details, queue position |
 | `nvcf_invocation` | 4 | HTTP-polling invocation (pexec + status), assets, assertion tokens |

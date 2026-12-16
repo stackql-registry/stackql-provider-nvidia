@@ -254,6 +254,12 @@ function classifyNvcf(p, verb, op) {
       }
       if (p.startsWith('/v2/nvcf/metadata/')) return r('nvcf_functions', 'function_metadata', 'update', 'update', 'PUT semantics unverified');
     },
+    // NVCF 2.266.5: the function versions the bearer token can invoke
+    // ({functions: [{id, versionId}]}); 'list_functions' scope, so the
+    // management host like function_ids
+    'Invocable Functions': () => {
+      if (p === '/v2/nvcf/invocable/functions/versions/ids' && verb === 'get') return r('nvcf_functions', 'invocable_functions', 'list', 'select', 'function versions in ACTIVE or DEGRADING status the token can invoke');
+    },
     'Function Sharing': () => {
       const versioned = p.includes('/versions/');
       const res = 'authorizations';
@@ -595,6 +601,13 @@ function classifyModelsCore(p, verb, op) {
     }
     if (p.endsWith('/release-type')) return r('private_registry', 'artifacts', 'set_release_type', 'exec', 'single-field action endpoint');
     if (p.endsWith('/terms-of-service')) return r('private_registry', 'artifacts', 'set_terms_of_service', 'exec', 'single-field action endpoint');
+    // models definition 2026-12-16: top-level release type, lifecycle and
+    // support fields. Single-field / partial-update action endpoints like
+    // /release-type; the PATCHes are kept off UPDATE because they share
+    // artifacts.update's path-param signature.
+    if (p.endsWith('/artifact-release-type') && verb === 'put') return r('private_registry', 'artifacts', 'set_artifact_release_type', 'exec', 'single-field action endpoint (the artifact-level release type; set_release_type is the version-level one)');
+    if (p.endsWith('/lifecycle') && verb === 'patch') return r('private_registry', 'artifacts', 'update_lifecycle', 'exec', 'partial-update action endpoint (lifecycle state, dates, messages); kept off UPDATE: same path-param signature as artifacts.update');
+    if (p.endsWith('/support') && verb === 'patch') return r('private_registry', 'artifacts', 'update_support', 'exec', 'partial-update action endpoint (support key-value fields); kept off UPDATE: same path-param signature as artifacts.update');
     if (p.endsWith('/share/product')) {
       // own resource: same path-param signature as artifact_shares
       if (verb === 'put') return r('private_registry', 'artifact_product_shares', 'add', 'insert', 'grants-as-data');
