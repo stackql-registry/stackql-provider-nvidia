@@ -61,7 +61,9 @@ const EXPECTED_RESOURCES = {
   nvcf_functions: ['authorizations', 'function_ids', 'function_metadata', 'function_ratelimits', 'function_secrets', 'function_versions', 'functions', 'invocable_functions'],
   nvcf_invocation: ['assets', 'invocation_status', 'invocations', 'tokens'],
   nvcf_queues: ['queue_positions', 'queues'],
-  orgs: ['current_user', 'orgs', 'proto_orgs', 'roles', 'team_invitations', 'team_member_roles', 'team_members', 'teams', 'user_invitations', 'user_roles', 'users'],
+  // the 2026-12-16 NGC definition (v3.250.23) keeps only the user create /
+  // remove routes and /roles (NOTES.md item 25)
+  orgs: ['roles', 'team_members', 'users'],
   private_registry: ['artifact_catalog_flags', 'artifact_collections', 'artifact_deployment_params', 'artifact_deployments', 'artifact_files', 'artifact_product_shares', 'artifact_shares', 'artifact_signatures', 'artifact_specs', 'artifact_version_configs', 'artifact_versions', 'artifacts', 'collection_artifacts', 'collection_product_shares', 'collections', 'encryption_keys', 'helm_chart_versions', 'license_acceptances', 'model_encryption_keys', 'model_files', 'model_versions', 'models', 'recipe_files', 'recipe_versions', 'recipes', 'repository_associated_models', 'resource_files', 'resource_versions', 'resources', 'workflows']
 };
 const NO_ENV = { NGC_ORG: undefined };
@@ -77,7 +79,7 @@ for (const [svc, expected] of Object.entries(EXPECTED_RESOURCES)) {
   resourceTotal += r.rows.length;
   check(`SHOW RESOURCES IN nvidia.${svc} (${expected.length})`, JSON.stringify(names(r.rows)) === JSON.stringify(expected), r.stderr || JSON.stringify(names(r.rows)));
 }
-check('84 resources in total (83 API resources + the vw_gpu_capacity view)', resourceTotal === 84, String(resourceTotal));
+check('76 resources in total (75 API resources + the vw_gpu_capacity view)', resourceTotal === 76, String(resourceTotal));
 
 // org_name server variable: required only when NGC_ORG is unset
 r = await runSql('SHOW METHODS IN nvidia.private_registry.models', NO_ENV);
@@ -92,16 +94,14 @@ r = await runSql('SHOW METHODS IN nvidia.private_registry.models', WITH_ENV);
 m = Object.fromEntries(r.rows.map((x) => [x.MethodName, x]));
 check('models: org_name is optional when NGC_ORG is set (x-stackQL-envVar on the path-level server template)', !String(m.list?.RequiredParams || '').trim() && m.get?.RequiredParams === 'model_name' && m.list_by_team?.RequiredParams === 'team_name', JSON.stringify([m.list, m.get, m.list_by_team]));
 
-// orgs: root paths keep org_name as a path parameter; the current user needs nothing
-r = await runSql('SHOW METHODS IN nvidia.orgs.orgs', WITH_ENV);
-m = Object.fromEntries(r.rows.map((x) => [x.MethodName, x]));
-check('orgs.orgs: list (no params), get (org_name, a root path), create INSERT, update UPDATE', !String(m.list?.RequiredParams || '').trim() && m.get?.RequiredParams === 'org_name' && m.create?.SQLVerb === 'INSERT' && m.update?.SQLVerb === 'UPDATE', JSON.stringify(r.rows));
+// orgs: the 2026-12-16 NGC definition keeps the user create and remove
+// routes (the v2 DELETEs carry the mapping now that the v3 twins are gone)
 r = await runSql('SHOW METHODS IN nvidia.orgs.users', WITH_ENV);
 m = Object.fromEntries(r.rows.map((x) => [x.MethodName, x]));
-check('orgs.users: list/get/get_by_starfleet_id SELECT, create INSERT (email), delete DELETE (id)', m.list?.SQLVerb === 'SELECT' && m.get?.RequiredParams === 'user_email_or_id' && /email/.test(m.create?.RequiredParams) && m.delete?.RequiredParams === 'id', JSON.stringify(r.rows));
+check('orgs.users: create INSERT (email), delete DELETE (id)', m.create?.SQLVerb === 'INSERT' && /email/.test(m.create?.RequiredParams) && m.delete?.SQLVerb === 'DELETE' && m.delete?.RequiredParams === 'id', JSON.stringify(r.rows));
 r = await runSql('SHOW METHODS IN nvidia.orgs.team_members', WITH_ENV);
 m = Object.fromEntries(r.rows.map((x) => [x.MethodName, x]));
-check('orgs.team_members: list/get by team_name, add INSERT, remove DELETE (Private Registry team scoping, exempt from the 2026-09 schedule)', m.list?.RequiredParams === 'team_name' && m.add?.SQLVerb === 'INSERT' && m.remove?.SQLVerb === 'DELETE', JSON.stringify(r.rows));
+check('orgs.team_members: create INSERT, remove DELETE by team_name (Private Registry team scoping, exempt from the 2026-09 schedule)', m.create?.SQLVerb === 'INSERT' && /team_name/.test(m.create?.RequiredParams) && m.remove?.SQLVerb === 'DELETE' && /team_name/.test(m.remove?.RequiredParams), JSON.stringify(r.rows));
 
 // NVCF: no org scope (the personal key implies the org); two hosts by service
 r = await runSql('SHOW METHODS IN nvidia.nvcf_functions.functions');
@@ -139,10 +139,8 @@ r = await runSql('DESCRIBE EXTENDED nvidia.catalog.gpus');
 check('DESCRIBE catalog.gpus projects the GPU catalog rows (display_name, pci_device_id or its native pciDeviceId, memory_size_gb)', ['display_name', 'memory_size_gb'].every((c) => cols(r.rows).includes(c)) && (cols(r.rows).includes('pci_device_id') || cols(r.rows).includes('pciDeviceId')) && !cols(r.rows).includes('column_anon'), r.stderr || JSON.stringify(cols(r.rows)));
 r = await runSql('DESCRIBE EXTENDED nvidia.nvcf_functions.function_ids');
 check('DESCRIBE function_ids (scalar list re-shaped to a function_id column)', JSON.stringify(cols(r.rows)) === JSON.stringify(['function_id']), r.stderr || JSON.stringify(cols(r.rows)));
-r = await runSql('DESCRIBE EXTENDED nvidia.orgs.users');
-check('DESCRIBE orgs.users (email, name, roles)', ['email', 'name', 'roles'].every((c) => cols(r.rows).includes(c)), r.stderr || JSON.stringify(cols(r.rows)));
-r = await runSql('DESCRIBE EXTENDED nvidia.orgs.orgs');
-check('DESCRIBE orgs.orgs (name, display_name, id, type)', ['name', 'display_name', 'id', 'type'].every((c) => cols(r.rows).includes(c)), r.stderr || JSON.stringify(cols(r.rows)));
+r = await runSql('DESCRIBE EXTENDED nvidia.orgs.roles');
+check('DESCRIBE orgs.roles projects the role definitions ($.roles)', cols(r.rows).length > 0 && !cols(r.rows).includes('column_anon'), r.stderr || JSON.stringify(cols(r.rows)));
 r = await runSql('DESCRIBE EXTENDED nvidia.nvcf_invocation.invocations');
 // any-sdk answered "not supported"; the omnisdk engine (stackql >= 1.0)
 // answers 'resource "invocations" declares no select verb'

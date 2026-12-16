@@ -4,11 +4,11 @@
     "ngc_kas.json": {
       "openapi": "3.0.1",
       "title": "NGC API Documentation",
-      "version": "v3.249.17",
+      "version": "v3.250.23",
       "servers": [
         "https://api.ngc.nvidia.com"
       ],
-      "paths": 77,
+      "paths": 12,
       "fixes": [
         {
           "rule": "repair-relative-server",
@@ -16,19 +16,15 @@
         },
         {
           "rule": "snake-case-path-params",
-          "note": "48 path key(s) and 124 path parameter name(s) converted to snake_case"
+          "note": "4 path key(s) and 8 path parameter name(s) converted to snake_case"
         },
         {
           "rule": "repair-path-param-names",
-          "note": "29 path parameter name(s) renamed to their template token, 1 stray path parameter(s) dropped (/v2/admin/entitlements: \"org_name\" dropped (no template token); /v2/admin/org/{org_name}/team/{team_name}/users/{id}: \"user_id_or_b64encoded_email\" -> id; /v2/admin/org/{org_name}/team/{team_name}/users/{id}/add-role: \"user_id_or_b64encoded_email\" -> id; /v2/admin/org/{org_name}/team/{team_name}/users/{id}/remove-role: \"user_id_or_b64encoded_email\" -> id; +22 more)"
+          "note": "2 path parameter name(s) renamed to their template token, 0 stray path parameter(s) dropped (/v2/org/{org_name}/team/{team_name}/users/{id}: \"user_id_or_b64encoded_email\" -> id; /v2/org/{org_name}/users/{id}: \"user_id_or_b64encoded_email\" -> id)"
         },
         {
           "rule": "drop-cookie-params",
-          "note": "24 cookie parameter(s) dropped (any-sdk supports path, query, header and body parameters only): /v2/admin/org/{org_name}/team/{team_name}/users: ncid; /v2/admin/org/{org_name}/team/{team_name}/users: VisitorID; /v2/admin/org/{org_name}/team/{team_name}/users/{id}: ncid; /v2/admin/org/{org_name}/team/{team_name}/users/{id}: VisitorID; /v2/admin/org/{org_name}/users: ncid; /v2/admin/org/{org_name}/users: VisitorID; ..."
-        },
-        {
-          "rule": "drop-prose-query-params",
-          "note": "16 query parameter(s) with prose names dropped (wire names unknown): /v2/admin/org: \"Filter using org display name\"; /v2/admin/org: \"Filter using org owner name\"; /v2/admin/org: \"Filter using org owner email. Email should be base-64-encoded.\"; /v2/admin/org/{org_name}/team/{team_name}/users/{id}: \"user role, defaults to REGISTRY_READ\"; /v2/admin/org/{org_name}/users/{id}: \"user role, defaults to REGISTRY_READ\"; /v2/org/{org_name}/team/{team_name}/users/{id}: \"user role\"; ..."
+          "note": "4 cookie parameter(s) dropped (any-sdk supports path, query, header and body parameters only): /v2/org/{org_name}/team/{team_name}/users: ncid; /v2/org/{org_name}/team/{team_name}/users: VisitorID; /v2/org/{org_name}/users: ncid; /v2/org/{org_name}/users: VisitorID"
         }
       ],
       "notes": [],

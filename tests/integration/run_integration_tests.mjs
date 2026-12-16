@@ -55,29 +55,32 @@ try {
   let r = await runSql('SHOW SERVICES IN nvidia');
   check('show services (7)', r.rows && r.rows.length === 7, r.err || `got ${r.rows?.length}`);
 
-  // --- bearer wiring: the mock 401s anything without the token
-  r = await runSql('SELECT name FROM nvidia.orgs.orgs', { NGC_API_KEY: 'nvapi-wrong' });
+  // --- bearer wiring: the mock 401s anything outside the public catalog without the token
+  r = await runSql('SELECT name FROM nvidia.private_registry.models', { NGC_API_KEY: 'nvapi-wrong' });
   check('wrong NGC_API_KEY -> 401 surfaced', r.err && /401/.test(r.err), r.err || JSON.stringify(r.rows));
+
+  // --- page_number pagination, snake aliases and LIMIT pushdown on a public
+  // catalog list (orgs.orgs carried these until the 2026-12-16 NGC definition
+  // dropped it; NOTES.md item 25)
   let mark = log.length;
-  r = await runSql('SELECT name, display_name FROM nvidia.orgs.orgs');
-  check('orgs list unwraps $.organizations (5 rows over 3 pages of 2)', r.rows && r.rows.length === 5 && has(r.rows, 'name', ORG_A), r.err || JSON.stringify(r.rows));
+  r = await runSql('SELECT name, display_name FROM nvidia.catalog.collections');
+  check('collections list unwraps $.collections (5 rows over 3 pages of 2)', r.rows && r.rows.length === 5 && has(r.rows, 'name', 'nemo'), r.err || JSON.stringify(r.rows));
   check('bearer token sent on every call', log.slice(mark).every((e) => e.authorization === `Bearer ${EXPECTED_TOKEN}`), JSON.stringify(log.slice(mark).map((e) => e.authorization)));
-  const orgCalls = calls(mark, 'GET', '/v2/orgs');
+  const pageCalls = calls(mark, 'GET', '/v2/collections');
   check('page_number pagination walked page-number 0,1,2 (+ the terminating out-of-range page)',
-    orgCalls.length >= 3 && orgCalls.slice(1).every((c) => c.query['page-number'] !== undefined) && orgCalls.some((c) => c.query['page-number'] === '2'),
-    JSON.stringify(orgCalls.map((c) => c.query)));
+    pageCalls.length >= 3 && pageCalls.slice(1).every((c) => c.query['page-number'] !== undefined) && pageCalls.some((c) => c.query['page-number'] === '2'),
+    JSON.stringify(pageCalls.map((c) => c.query)));
   check('snake_case aliases on the wire camelCase (display_name column)', r.rows && r.rows[0] && 'display_name' in r.rows[0], JSON.stringify(r.rows?.[0]));
 
   // --- LIMIT pushdown to page-size
   mark = log.length;
-  r = await runSql('SELECT name FROM nvidia.orgs.orgs LIMIT 1');
-  check('LIMIT 1 -> one row, page-size=1 on the wire', r.rows && r.rows.length === 1 && calls(mark, 'GET', '/v2/orgs')[0]?.query['page-size'] === '1', r.err || JSON.stringify(calls(mark, 'GET', '/v2/orgs').map((c) => c.query)));
+  r = await runSql('SELECT name FROM nvidia.catalog.collections LIMIT 1');
+  check('LIMIT 1 -> one row, page-size=1 on the wire', r.rows && r.rows.length === 1 && calls(mark, 'GET', '/v2/collections')[0]?.query['page-size'] === '1', r.err || JSON.stringify(calls(mark, 'GET', '/v2/collections').map((c) => c.query)));
 
-  // --- entity envelope: current user ($.user)
-  r = await runSql('SELECT email, name FROM nvidia.orgs.current_user');
-  check('current_user get unwraps $.user (email column)', r.rows && r.rows.length === 1 && r.rows[0].email === 'alice@example.com', r.err || JSON.stringify(r.rows));
-  r = await runSql(`SELECT name FROM nvidia.orgs.orgs WHERE org_name = '${ORG_B}'`);
-  check('orgs get on the root path ($.organizations object) by org_name', r.rows && r.rows.length === 1 && r.rows[0].name === ORG_B, r.err || JSON.stringify(r.rows));
+  // --- orgs: the user removal rides the v2 route now that the v3 twin is gone
+  mark = log.length;
+  r = await runSql("DELETE FROM nvidia.orgs.users WHERE id = '1001'");
+  check('orgs.users DELETE -> DELETE /v2/org/<NGC_ORG>/users/{id}', !r.err && calls(mark, 'DELETE', `/v2/org/${ORG_A}/users/1001`).length === 1, r.err || JSON.stringify(log.slice(mark).map((e) => `${e.method} ${e.path}`)));
 
   // --- org_name from NGC_ORG via the path-level server template
   mark = log.length;

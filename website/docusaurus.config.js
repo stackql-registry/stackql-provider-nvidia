@@ -34,7 +34,7 @@ config.plugins = [
     '@stackql/docusaurus-plugin-aeo',
     {
       llmsTxt: {
-        header: 'The StackQL nvidia provider: SQL access to the NVIDIA NGC control plane - NVIDIA Cloud Functions (functions, versions, deployments, cluster groups and GPUs), the NGC private registry and public catalog, and NGC organizations, teams and users.',
+        header: 'The StackQL nvidia provider: SQL access to the NVIDIA NGC control plane - NVIDIA Cloud Functions (functions, versions, deployments, cluster groups and GPUs), the NGC private registry and public catalog, and NGC organization roles and user management.',
         instanceSections: {
           'docusaurus-plugin-content-docs@default': { title: 'Documentation', order: 1 },
         },

@@ -126,43 +126,10 @@ nvcf_queues.yaml,/v2/nvcf/queues/functions/{function_id},getQueuesDetails_1,get_
 nvcf_queues.yaml,/v2/nvcf/queues/functions/{function_id}/versions/{version_id},getQueuesDetails,get_queues_details,get,GetQueuesResponse,Queue Details,queue details,queues,list_version,select,$.queues,Queue Details
 nvcf_queues.yaml,/v2/nvcf/queues/{request_id}/position,getPositionInQueue,get_position_in_queue,get,GetPositionInQueueResponse,Queue Details,queue details,queue_positions,get,select,,Queue Position
 orgs.yaml,/roles,getRoles,get_roles,get,UserRoleDefinitionsResponse,Services,services,roles,list,select,$.roles,NGC Roles
-orgs.yaml,/starfleetIds/{starfleet_id},getUserInOrg_1,get_user_in_org_1,get,UserResponse,Users Management,users management,users,get_by_starfleet_id,select,$.user,Get User in org
-orgs.yaml,/team/{team_name}/starfleetIds/{starfleet_id},getUserInTeamByStarfleetId,get_user_in_team_by_starfleet_id,get,UserResponse,Users Management,users management,team_members,get_by_starfleet_id,select,,Get User in team
-orgs.yaml,/team/{team_name}/users,listUsersInTeam,list_users_in_team,get,UserListResponse,Users Management,users management,team_members,list,select,$.users,List users in team
 orgs.yaml,/team/{team_name}/users,createUserInTeam,create_user_in_team,post,UserResponse,Users Management,users management,team_members,create,insert,,Creates a User in team
-orgs.yaml,/team/{team_name}/users/invitations,listInvitationsForUserInTeam,list_invitations_for_user_in_team,get,UserInvitationListResponse,Users Management,users management,team_invitations,list,select,$.invitations,List user invitations in a team.
-orgs.yaml,/team/{team_name}/users/invitations/{id},deleteUserInvitationInTeam,delete_user_invitation_in_team,delete,Response,Users Management,users management,team_invitations,delete,delete,,Delete a specific invitation in a team.
-orgs.yaml,/team/{team_name}/users/invitations/{id}/resend-invitation-email,resendUserInvitationEmailInTeam,resend_user_invitation_email_in_team,get,UserResponse,Users Management,users management,team_invitations,resend_email,exec,,Resend email of a specific invitation in a team.
-orgs.yaml,/team/{team_name}/users/{id},addUserToTeam,add_user_to_team,post,Response,Users Management,users management,team_members,add,insert,,Add a User to team
-orgs.yaml,/teams,listTeams,list_teams,get,TeamListResponse,Teams,teams,teams,list,select,$.teams,List Teams
-orgs.yaml,/teams,createTeam,create_team,post,TeamCreateResponse,Teams,teams,teams,create,insert,$.team,Create Team
-orgs.yaml,/teams/{team_name},getTeam,get_team,get,TeamResponse,Teams,teams,teams,get,select,$.team,Get Team
-orgs.yaml,/teams/{team_name},editTeam,edit_team,patch,TeamResponse,Teams,teams,teams,update,update,$.team,Edit Team
-orgs.yaml,/teams/{team_name},deleteTeam,delete_team,delete,Response,Teams,teams,teams,delete,delete,,Delete Team
-orgs.yaml,/users,listUsersInOrg,list_users_in_org,get,UserListResponse,Users Management,users management,users,list,select,$.users,List users In org
+orgs.yaml,/team/{team_name}/users/{id},removeUserFromTeam,remove_user_from_team,delete,Response,Users Management,users management,team_members,remove,delete,,Removes User from team
 orgs.yaml,/users,createUserInOrg,create_user_in_org,post,UserResponse,Users Management,users management,users,create,insert,$.user,Creates a User in org
-orgs.yaml,/users/invitations,listInvitationsForUserInOrg,list_invitations_for_user_in_org,get,UserInvitationListResponse,Users Management,users management,user_invitations,list,select,$.invitations,List user invitations in an org.
-orgs.yaml,/users/invitations/{id},deleteUserInvitationInOrg,delete_user_invitation_in_org,delete,Response,Users Management,users management,user_invitations,delete,delete,,Delete a specific invitation in an org.
-orgs.yaml,/users/invitations/{id}/resend-invitation-email,resendUserInvitationEmailInOrg,resend_user_invitation_email_in_org,get,UserResponse,Users Management,users management,user_invitations,resend_email,exec,,Resend email of a specific invitation in an org.
-orgs.yaml,/v2/orgs,listOrganizations_1,list_organizations_1,get,OrgListResponse,Orgs,orgs,orgs,list,select,$.organizations,List Organizations
-orgs.yaml,/v2/orgs/{org_name},getOrganization,get_organization,get,OrgResponse,Orgs,orgs,orgs,get,select,$.organizations,Get Organization
-orgs.yaml,/v2/orgs/{org_name},updateOrganization,update_organization,patch,OrgResponse,Orgs,orgs,orgs,update,update,$.organizations,Update Organization
-orgs.yaml,/v2/users/me,whoAmI,who_am_i,get,UserResponse,Users Management,users management,current_user,get,select,$.user,Who am I?
-orgs.yaml,/v2/users/me,editUserProfile,edit_user_profile,patch,UserResponse,Users Management,users management,current_user,update,update,$.user,Edit current user profile
-orgs.yaml,/v2/users/me/api-key,generateUserApiKey,generate_user_api_key,post,UserKeyResponse,Users Management,users management,current_user,create_api_key,exec,,Generate API Key
-orgs.yaml,/v3/orgs,createOrganizationFromScratch,create_organization_from_scratch,post,OrgResponse,Orgs,orgs,orgs,create,insert,$.organizations,Create Organization from Scratch
-orgs.yaml,/v3/orgs/proto-org,createOrganizationFromProtoOrg,create_organization_from_proto_org,post,OrgResponse,Orgs,orgs,proto_orgs,create,insert,$.organizations,Create Organization from ProtoOrg
-orgs.yaml,/v3/orgs/proto-org/validate,protoOrgInvitationValidate,proto_org_invitation_validate,get,OrgInvitationResponse,Orgs,orgs,proto_orgs,validate,select,$.orgInvitation,Validate org creation invite
-orgs.yaml,/teams/{team_name}/users/nca-invitations,inviteUserToNcaInTeam,invite_user_to_nca_in_team,post,UserResponse,Users Management,users management,team_invitations,create_nca,insert,,Invite User to NCA (team version)
-orgs.yaml,/teams/{team_name}/users/{id},removeUserFromTeam,remove_user_from_team,delete,Response,Users Management,users management,team_members,remove,delete,,Remove User from team
-orgs.yaml,/teams/{team_name}/users/{user_email_or_id},listUserRolesInOrgTeam,list_user_roles_in_org_team,get,UserResponse,Users Management,users management,team_members,get,select,,Get user in a team by email or id.
-orgs.yaml,/teams/{team_name}/users/{user_email_or_id}/add-role,addRoleOrInviteUserToTeam,add_role_or_invite_user_to_team,patch,UserResponse,Users Management,users management,team_member_roles,add,insert,,Invite user or add role in team
-orgs.yaml,/teams/{team_name}/users/{user_email_or_id}/remove-role,removeRoleOrInvitationInTeam,remove_role_or_invitation_in_team,delete,UserResponse,Users Management,users management,team_member_roles,remove,delete,,Remove role or invitation in team
-orgs.yaml,/users/nca-invitations,inviteUserToNcaInOrg,invite_user_to_nca_in_org,post,UserResponse,Users Management,users management,user_invitations,create_nca,insert,,Invite User to NCA (org version)
 orgs.yaml,/users/{id},removeUserFromOrg,remove_user_from_org,delete,Response,Users Management,users management,users,delete,delete,,Remove User from org
-orgs.yaml,/users/{user_email_or_id},listUserRolesInOrg,list_user_roles_in_org,get,UserResponse,Users Management,users management,users,get,select,$.user,Get user in an org by email or id.
-orgs.yaml,/users/{user_email_or_id}/add-role,addRoleOrInviteUserToOrg,add_role_or_invite_user_to_org,patch,UserResponse,Users Management,users management,user_roles,add,insert,,Invite user or add role in org
-orgs.yaml,/users/{user_email_or_id}/remove-role,removeRoleOrInvitationInOrg,remove_role_or_invitation_in_org,delete,UserResponse,Users Management,users management,user_roles,remove,delete,,Remove role or invitation in org
 private_registry.yaml,/encryption-keys,listKeysInOrg,list_keys_in_org,get,KeyListResponse,Encryption Keys,encryption keys,encryption_keys,list,select,$.encryptionKeys,List encryption keys in org
 private_registry.yaml,/encryption-keys/{key_id},listArtifactsForKeyInOrg,list_artifacts_for_key_in_org,get,KeyArtifactListResponse,Encryption Keys,encryption keys,encryption_keys,get,select,$.artifacts,List artifacts for encryption key in org
 private_registry.yaml,/encryption-keys/{key_id},deleteKeyFromOrg,delete_key_from_org,delete,WorkflowStatusUrlResponse,Encryption Keys,encryption keys,encryption_keys,delete,delete,,Revoke encryption key in org

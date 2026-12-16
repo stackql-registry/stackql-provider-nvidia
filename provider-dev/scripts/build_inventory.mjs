@@ -336,7 +336,11 @@ function classifyNvcf(p, verb, op) {
   return res;
 }
 
-function classifyKas(p, verb, op) {
+function classifyKas(p, verb, op, spec) {
+  // a v2 operation is skipped as superseded only while its v3 twin is in the
+  // definition: the 2026-12-16 NGC definition dropped the v3 user routes and
+  // kept the v2 DELETEs, which then carry the mapping
+  const hasTwin = (twin) => !!spec.paths?.[twin]?.[verb];
   if (/^\/(health|version|swagger-resources|public-keys)/.test(p) || p === '/v2/ping') return { skip: 'service-infra' };
   if (/^\/v[23]\/admin\//.test(p) || p === '/v2/admin') return { skip: 'internal-admin' };
   if (op.deprecated) return { skip: 'deprecated-inline' };
@@ -351,7 +355,11 @@ function classifyKas(p, verb, op) {
     if (rest === '/users' && verb === 'post') return r('orgs', 'team_members', 'create', 'insert', 'creates (invites) a user directly into the team');
     if (rest === '/users/{id}' && verb === 'post') return r('orgs', 'team_members', 'add', 'insert', 'adds an existing org user to the team - grants-as-data');
     if (rest === '/users/{id}' && verb === 'get') return { skip: 'superseded-by-v3-twin (/v3/orgs/{org_name}/teams/{team_name}/users/{user_email_or_id})' };
-    if (rest === '/users/{id}' && verb === 'delete') return v3 ? r('orgs', 'team_members', 'remove', 'delete') : { skip: 'superseded-by-v3-twin (/v3/orgs/{org_name}/teams/{team_name}/users/{id})' };
+    if (rest === '/users/{id}' && verb === 'delete') {
+      if (v3) return r('orgs', 'team_members', 'remove', 'delete');
+      if (hasTwin('/v3/orgs/{org_name}/teams/{team_name}/users/{id}')) return { skip: 'superseded-by-v3-twin (/v3/orgs/{org_name}/teams/{team_name}/users/{id})' };
+      return r('orgs', 'team_members', 'remove', 'delete', 'v2 form: the v3 twin is no longer in the definition');
+    }
     if (rest === '/users/{user_email_or_id}' && verb === 'get') return r('orgs', 'team_members', 'get', 'select');
     if (rest.endsWith('/add-role')) return r('orgs', 'team_member_roles', 'add', 'insert', 'grants-as-data');
     if (rest.endsWith('/remove-role')) return r('orgs', 'team_member_roles', 'remove', 'delete', 'grants-as-data');
@@ -382,7 +390,10 @@ function classifyKas(p, verb, op) {
   if (p === '/v2/org/{org_name}/users' && verb === 'get') return r('orgs', 'users', 'list', 'select');
   if (p === '/v2/org/{org_name}/users' && verb === 'post') return r('orgs', 'users', 'create', 'insert');
   if (p === '/v2/org/{org_name}/users/{id}' && verb === 'get') return { skip: 'superseded-by-v3-twin (/v3/orgs/{org_name}/users/{user_email_or_id})' };
-  if (p === '/v2/org/{org_name}/users/{id}' && verb === 'delete') return { skip: 'superseded-by-v3-twin (/v3/orgs/{org_name}/users/{id})' };
+  if (p === '/v2/org/{org_name}/users/{id}' && verb === 'delete') {
+    if (hasTwin('/v3/orgs/{org_name}/users/{id}')) return { skip: 'superseded-by-v3-twin (/v3/orgs/{org_name}/users/{id})' };
+    return r('orgs', 'users', 'delete', 'delete', 'v2 form: the v3 twin is no longer in the definition');
+  }
   if (p === '/v3/orgs/{org_name}/users/{user_email_or_id}' && verb === 'get') return r('orgs', 'users', 'get', 'select');
   if (p === '/v3/orgs/{org_name}/users/{id}' && verb === 'delete') return r('orgs', 'users', 'delete', 'delete');
   if (p === '/v2/org/{org_name}/starfleetIds/{starfleet_id}') return r('orgs', 'users', 'get_by_starfleet_id', 'select');
@@ -693,7 +704,7 @@ for (const [file, source] of Object.entries(SOURCES)) {
       if (NON_GENERATOR_VERBS.includes(verb)) c = { skip: 'non-generator-http-verb' };
       else if (scheduled) c = { skip: 'deprecated-schedule-2026-09-30 (NGC deprecated API reference: team-scoped paths for NVCF and sibling services end 2026-09-30)' };
       else if (file === 'nvcf_openapi.json') c = classifyNvcf(pathKey, verb, op);
-      else if (file === 'ngc_kas.json') c = classifyKas(pathKey, verb, op);
+      else if (file === 'ngc_kas.json') c = classifyKas(pathKey, verb, op, spec);
       else c = classifyModels(pathKey, verb, op);
 
       if (c.error) { errors.push(c.error); continue; }

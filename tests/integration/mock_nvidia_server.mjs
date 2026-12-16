@@ -104,6 +104,13 @@ const CLUSTER_GROUPS = [clusterGroupObj('cg-0001', 'GFN', ['L40', 'L40S']), clus
 function gpuObj(displayName, pciDeviceId, memory) {
   return { displayName, pciDeviceId, pciVendorId: '10DE', pciSubsystemDeviceId: '0000', memorySizeGb: memory, formFactor: 'SXM', cudaMajorVersion: '12', cudaMinorVersion: '4', gpuCounts: ['1', '2', '4', '8'], labelName: displayName.toLowerCase(), createdAt: ts, updatedAt: ts };
 }
+const COLLECTIONS = [
+  { name: 'nemo', orgName: 'nvidia', displayName: 'NeMo', category: 'Framework', createdDate: '2026-08-01T02:03:04.000Z' },
+  { name: 'riva', orgName: 'nvidia', displayName: 'Riva', category: 'Framework', createdDate: '2026-08-01T02:03:04.000Z' },
+  { name: 'triton', orgName: 'nvidia', displayName: 'Triton', category: 'Framework', createdDate: '2026-08-01T02:03:04.000Z' },
+  { name: 'tao', orgName: 'nvidia', displayName: 'TAO', category: 'Framework', createdDate: '2026-08-01T02:03:04.000Z' },
+  { name: 'holoscan', orgName: 'nvidia', displayName: 'Holoscan', category: 'Framework', createdDate: '2026-08-01T02:03:04.000Z' }
+];
 const GPUS = [gpuObj('A100', '20B2', 80), gpuObj('H100', '2330', 80), gpuObj('L40S', '26B9', 48)];
 
 const CATALOG_MODELS = [modelObj('nvidia', 'llama-3.1-8b-instruct', { isPublic: true, canGuestDownload: true }), modelObj('nvidia', 'nemotron-4-340b', { isPublic: true, canGuestDownload: true })];
@@ -190,6 +197,11 @@ async function handle(req, res, log) {
     if (![ORG_A, ORG_B].includes(x[1])) return ngcError(res, 404, 'NOT_FOUND', `org ${x[1]} not found`);
     return send(res, 200, listEnvelope('users', USERS, url));
   }
+  // the v2 user removal (the 2026-12-16 definition dropped the v3 twin)
+  if ((x = p.match(/^\/v2\/org\/([^/]+)\/users\/([^/]+)$/)) && m === 'DELETE') {
+    if (![ORG_A, ORG_B].includes(x[1])) return ngcError(res, 404, 'NOT_FOUND', `org ${x[1]} not found`);
+    return send(res, 200, { requestStatus: requestStatus() });
+  }
   if ((x = p.match(/^\/v3\/orgs\/([^/]+)\/users\/([^/]+)$/)) && m === 'GET') {
     const u = USERS.find((u) => u.email === x[2] || String(u.id) === x[2]);
     return u ? send(res, 200, { user: u, requestStatus: requestStatus() }) : ngcError(res, 404, 'NOT_FOUND', 'user not found');
@@ -255,7 +267,9 @@ async function handle(req, res, log) {
     return model ? send(res, 200, { model, requestStatus: requestStatus() }) : ngcError(res, 404, 'NOT_FOUND', 'model not found');
   }
   if (m === 'GET' && p === '/v2/gpus') return send(res, 200, GPUS);
-  if (m === 'GET' && p === '/v2/collections') return send(res, 200, listEnvelope('collections', [{ name: 'nemo', orgName: 'nvidia', displayName: 'NeMo', category: 'Framework', createdDate: ts }], url));
+  // five public collections: paged 2 at a time (the default page size) they
+  // span page-number 0, 1 and 2 - the pagination walk the suite asserts
+  if (m === 'GET' && p === '/v2/collections') return send(res, 200, listEnvelope('collections', COLLECTIONS, url));
 
   // --------------------------------------------- NVCF management (ngc host)
   if (m === 'GET' && p === '/v2/nvcf/functions') {

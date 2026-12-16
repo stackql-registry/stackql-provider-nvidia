@@ -34,14 +34,14 @@
     },
     "ngc_kas.json": {
       "url": "https://api.ngc.nvidia.com/v3/api-docs",
-      "fetched": "2026-10-16",
-      "sha256": "c92dca697fb5c1057741afec41383bd9b6a21ed6fc313e9dd21a49e713b91f38",
-      "bytes": 618739,
+      "fetched": "2026-12-16",
+      "sha256": "d64db57b4982e705e20eb6b182bd7e16120aa1725e6309348425e0a9b47dc89c",
+      "bytes": 175040,
       "explorer": "https://docs.ngc.nvidia.com/api/",
       "explorerName": "KASv1 API (Deprecated)",
       "openapi": "3.0.1",
       "title": "NGC API Documentation",
-      "specVersion": "v3.249.17"
+      "specVersion": "v3.250.23"
     }
   },
   "ngcSdk": {
