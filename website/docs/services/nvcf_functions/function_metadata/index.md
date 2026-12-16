@@ -9,7 +9,7 @@ keywords:
   - infrastructure_as_code
   - configuration_as_data
   - cloud inventory
-description: Query, deploy and manage nvidia resources using SQL
+description: "Query, deploy and manage the function_metadata resource in the nvidia nvcf_functions service using SQL"
 custom_edit_url: null
 image: /img/stackql-nvidia-provider-featured-image.png
 ---

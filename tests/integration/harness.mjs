@@ -90,7 +90,11 @@ export function makeRunSql(registry, baseEnv, { verbose = false, bin = findStack
         stdout = stdout.trim();
         stderr = stderr.trim();
         if (verbose) console.log(`    sql: ${sql}\n    out: ${stdout.slice(0, 400)}${stderr ? `\n    err: ${stderr.slice(0, 400)}` : ''}`);
-        const errish = /http response status code: [45]|error|panic|FindRoute|no matching operation|cannot find matching operation|disallowed|cannot find any viable servers|not supported|required/i;
+        // stackql exits 0 on statement errors, so errors are recognised by
+        // their text; "requires an input" is the omnisdk engine's wording
+        // (stackql >= 1.0) for an unresolved server variable, where any-sdk
+        // said "cannot find any viable servers"
+        const errish = /http response status code: [45]|error|panic|FindRoute|no matching operation|cannot find matching operation|disallowed|cannot find any viable servers|requires an input|not supported|required/i;
         if (errish.test(stderr)) return resolve({ rows: null, err: stderr, text: stdout, stdout, stderr });
         if (!stdout) return resolve({ rows: [], err: null, text: stdout, stdout, stderr });
         try {

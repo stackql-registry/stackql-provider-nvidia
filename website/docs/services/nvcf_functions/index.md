@@ -9,7 +9,7 @@ keywords:
   - infrastructure_as_code
   - configuration_as_data
   - cloud inventory
-description: Query, deploy and manage nvidia resources using SQL
+description: "Query, deploy and manage nvidia nvcf_functions resources using SQL"
 custom_edit_url: null
 image: /img/stackql-nvidia-provider-featured-image.png
 ---
@@ -18,7 +18,7 @@ nvcf_functions service documentation.
 
 :::info[Service Summary]
 
-total resources: __7__  
+total resources: __8__  
 
 :::
 
@@ -33,6 +33,7 @@ total resources: __7__
 <div class="providerDocColumn">
 <a href="/services/nvcf_functions/function_secrets/">function_secrets</a><br />
 <a href="/services/nvcf_functions/function_versions/">function_versions</a><br />
-<a href="/services/nvcf_functions/functions/">functions</a>
+<a href="/services/nvcf_functions/functions/">functions</a><br />
+<a href="/services/nvcf_functions/invocable_functions/">invocable_functions</a>
 </div>
 </div>

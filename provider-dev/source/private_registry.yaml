@@ -81,6 +81,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -273,6 +274,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -665,6 +667,12 @@ paths:
           required: false
           schema:
             type: boolean
+        - description: Include the lifecycle state label in labels
+          in: query
+          name: include-lifecycle-labels
+          required: false
+          schema:
+            type: boolean
       responses:
         '200':
           content:
@@ -926,6 +934,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -1027,6 +1036,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -1120,6 +1130,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -1212,6 +1223,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -1296,6 +1308,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -1491,6 +1504,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -1574,6 +1588,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -2111,6 +2126,12 @@ paths:
         - description: Remove unresolved labels
           in: query
           name: remove-unresolved-labels
+          required: false
+          schema:
+            type: boolean
+        - description: Include the lifecycle state label in labels
+          in: query
+          name: include-lifecycle-labels
           required: false
           schema:
             type: boolean
@@ -2866,6 +2887,12 @@ paths:
         - description: Remove unresolved labels
           in: query
           name: remove-unresolved-labels
+          required: false
+          schema:
+            type: boolean
+        - description: Include the lifecycle state label in labels
+          in: query
+          name: include-lifecycle-labels
           required: false
           schema:
             type: boolean
@@ -3759,6 +3786,12 @@ paths:
           required: false
           schema:
             type: boolean
+        - description: Include the lifecycle state label in labels
+          in: query
+          name: include-lifecycle-labels
+          required: false
+          schema:
+            type: boolean
       responses:
         '200':
           content:
@@ -4504,6 +4537,12 @@ paths:
           required: false
           schema:
             type: boolean
+        - description: Include the lifecycle state label in labels
+          in: query
+          name: include-lifecycle-labels
+          required: false
+          schema:
+            type: boolean
       responses:
         '200':
           content:
@@ -4801,6 +4840,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -4911,6 +4951,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -5013,6 +5054,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -5114,6 +5156,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -5207,6 +5250,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -5420,6 +5464,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -5512,6 +5557,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -6112,6 +6158,12 @@ paths:
         - description: Remove unresolved labels
           in: query
           name: remove-unresolved-labels
+          required: false
+          schema:
+            type: boolean
+        - description: Include the lifecycle state label in labels
+          in: query
+          name: include-lifecycle-labels
           required: false
           schema:
             type: boolean
@@ -6966,6 +7018,12 @@ paths:
         - description: Remove unresolved labels
           in: query
           name: remove-unresolved-labels
+          required: false
+          schema:
+            type: boolean
+        - description: Include the lifecycle state label in labels
+          in: query
+          name: include-lifecycle-labels
           required: false
           schema:
             type: boolean
@@ -7958,6 +8016,12 @@ paths:
           required: false
           schema:
             type: boolean
+        - description: Include the lifecycle state label in labels
+          in: query
+          name: include-lifecycle-labels
+          required: false
+          schema:
+            type: boolean
       responses:
         '200':
           content:
@@ -8585,6 +8649,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -8689,6 +8754,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -8766,6 +8832,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -8788,6 +8855,12 @@ paths:
         - description: Remove unresolved labels
           in: query
           name: remove-unresolved-labels
+          required: false
+          schema:
+            type: boolean
+        - description: Include the lifecycle state label in labels
+          in: query
+          name: include-lifecycle-labels
           required: false
           schema:
             type: boolean
@@ -8857,6 +8930,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -8942,6 +9016,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -9027,6 +9102,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -9080,6 +9156,95 @@ paths:
       summary: Delete artifact in team
       tags:
         - Artifacts
+  /team/{team_name}/{artifact_type}/{artifact_name}/artifact-release-type:
+    put:
+      description: Sets the release type of a model, resource, helm chart, or collection, separate from the release type of each version, and its artifact_release_type label. An empty string clears both. Collections require the publishCollection scope; other artifacts require publishArtifact.
+      operationId: updateArtifactReleaseType_1
+      parameters:
+        - description: Team name
+          in: path
+          name: team_name
+          required: true
+          schema:
+            format: UTF-8
+            maxLength: 255
+            minLength: 0
+            type: string
+        - description: Artifact type
+          in: path
+          name: artifact_type
+          required: true
+          schema:
+            enum:
+              - helm-charts
+              - models
+              - resources
+              - collections
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+        - description: Artifact name
+          in: path
+          name: artifact_name
+          required: true
+          schema:
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateArtifactReleaseTypeRequest'
+        required: true
+      responses:
+        '200':
+          description: OK (response schema from the ngcsdk 4.36.6 data class Response)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: The artifact or collection does not exist, or the API is disabled
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Too many requests
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Internal Error
+      summary: Update artifact release type
+      tags:
+        - Publish
   /team/{team_name}/{artifact_type}/{artifact_name}/catalog/flags:
     get:
       description: Get the Catalog Public flags for artifact in team
@@ -9111,6 +9276,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -9195,6 +9361,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -9339,6 +9506,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -9914,6 +10082,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -9973,6 +10142,95 @@ paths:
       summary: Accept artifact license
       tags:
         - Publish
+  /team/{team_name}/{artifact_type}/{artifact_name}/lifecycle:
+    patch:
+      description: Partially updates the lifecycle state, dates, and messages of a model, resource, helm chart, or collection. An omitted field is left unchanged and an empty string clears it. Setting DEPRECATED sets deprecatedDate to now unless the request sends it, and clears a recalledDate in the past. Setting RECALLED sets recalledDate to now unless the request sends it, and clears a deprecatedDate after the recalledDate. Setting ACTIVE clears a deprecatedDate and recalledDate in the past and keeps ones in the future. Returns 400 when no field is set or deprecatedDate is after recalledDate. Collections require the publishCollection scope; other artifacts require publishArtifact.
+      operationId: updateArtifactLifecycle_1
+      parameters:
+        - description: Team name
+          in: path
+          name: team_name
+          required: true
+          schema:
+            format: UTF-8
+            maxLength: 255
+            minLength: 0
+            type: string
+        - description: Artifact type
+          in: path
+          name: artifact_type
+          required: true
+          schema:
+            enum:
+              - helm-charts
+              - models
+              - resources
+              - collections
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+        - description: Artifact name
+          in: path
+          name: artifact_name
+          required: true
+          schema:
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateLifecycleRequest'
+        required: true
+      responses:
+        '200':
+          description: OK (response schema from the ngcsdk 4.36.6 data class Response)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: The artifact or collection does not exist, or the API is disabled
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Too many requests
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Internal Error
+      summary: Update artifact lifecycle
+      tags:
+        - Publish
   /team/{team_name}/{artifact_type}/{artifact_name}/release-type:
     put:
       description: Updates the release type (for example GA, EA, beta) of an artifact version within the specified organization and optional team.
@@ -10004,6 +10262,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -10094,6 +10353,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -10189,6 +10449,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -10273,6 +10534,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -10362,6 +10624,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -10415,6 +10678,95 @@ paths:
       summary: Undo publishing of product artifacts
       tags:
         - Publish
+  /team/{team_name}/{artifact_type}/{artifact_name}/support:
+    patch:
+      description: Partially updates the support fields of a model, resource, helm chart, or collection. An omitted key is left unchanged and an empty value removes the key. Every item needs a value, keys must be unique, and the stored support fields can have at most 50 keys. endOfSupportDate, endOfLifeDate, and endOfAvailabilityDate must be UTC dates in the form yyyy-MM-ddTHH:mm:ss.SSSZ, and endOfSupportDate requires an artifactReleaseType of FEATURE, PRODUCTION, or LTSB. Collections require the publishCollection scope; other artifacts require publishArtifact.
+      operationId: updateArtifactSupport_1
+      parameters:
+        - description: Team name
+          in: path
+          name: team_name
+          required: true
+          schema:
+            format: UTF-8
+            maxLength: 255
+            minLength: 0
+            type: string
+        - description: Artifact type
+          in: path
+          name: artifact_type
+          required: true
+          schema:
+            enum:
+              - helm-charts
+              - models
+              - resources
+              - collections
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+        - description: Artifact name
+          in: path
+          name: artifact_name
+          required: true
+          schema:
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSupportRequest'
+        required: true
+      responses:
+        '200':
+          description: OK (response schema from the ngcsdk 4.36.6 data class Response)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: The artifact or collection does not exist, or the API is disabled
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Too many requests
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Internal Error
+      summary: Update artifact support
+      tags:
+        - Publish
   /team/{team_name}/{artifact_type}/{artifact_name}/terms-of-service:
     put:
       description: Update artifact terms of service
@@ -10446,6 +10798,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -10536,6 +10889,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -10629,6 +10983,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -10831,6 +11186,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -10955,6 +11311,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -11034,6 +11391,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -11129,6 +11487,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -11197,6 +11556,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -11219,6 +11579,12 @@ paths:
         - description: Remove unresolved labels
           in: query
           name: remove-unresolved-labels
+          required: false
+          schema:
+            type: boolean
+        - description: Include the lifecycle state label in labels
+          in: query
+          name: include-lifecycle-labels
           required: false
           schema:
             type: boolean
@@ -11279,6 +11645,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -11355,6 +11722,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -11431,6 +11799,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -11484,6 +11853,86 @@ paths:
       summary: Delete artifact in org
       tags:
         - Artifacts
+  /{artifact_type}/{artifact_name}/artifact-release-type:
+    put:
+      description: Sets the release type of a model, resource, helm chart, or collection, separate from the release type of each version, and its artifact_release_type label. An empty string clears both. Collections require the publishCollection scope; other artifacts require publishArtifact.
+      operationId: updateArtifactReleaseType
+      parameters:
+        - description: Artifact type
+          in: path
+          name: artifact_type
+          required: true
+          schema:
+            enum:
+              - helm-charts
+              - models
+              - resources
+              - collections
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+        - description: Artifact name
+          in: path
+          name: artifact_name
+          required: true
+          schema:
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateArtifactReleaseTypeRequest'
+        required: true
+      responses:
+        '200':
+          description: OK (response schema from the ngcsdk 4.36.6 data class Response)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: The artifact or collection does not exist, or the API is disabled
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Too many requests
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Internal Error
+      summary: Update artifact release type
+      tags:
+        - Publish
   /{artifact_type}/{artifact_name}/catalog/flags:
     get:
       description: Get the Catalog Public flags for artifact in org
@@ -11506,6 +11955,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -11581,6 +12031,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -11716,6 +12167,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -12237,6 +12689,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -12296,6 +12749,86 @@ paths:
       summary: Accept artifact license
       tags:
         - Publish
+  /{artifact_type}/{artifact_name}/lifecycle:
+    patch:
+      description: Partially updates the lifecycle state, dates, and messages of a model, resource, helm chart, or collection. An omitted field is left unchanged and an empty string clears it. Setting DEPRECATED sets deprecatedDate to now unless the request sends it, and clears a recalledDate in the past. Setting RECALLED sets recalledDate to now unless the request sends it, and clears a deprecatedDate after the recalledDate. Setting ACTIVE clears a deprecatedDate and recalledDate in the past and keeps ones in the future. Returns 400 when no field is set or deprecatedDate is after recalledDate. Collections require the publishCollection scope; other artifacts require publishArtifact.
+      operationId: updateArtifactLifecycle
+      parameters:
+        - description: Artifact type
+          in: path
+          name: artifact_type
+          required: true
+          schema:
+            enum:
+              - helm-charts
+              - models
+              - resources
+              - collections
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+        - description: Artifact name
+          in: path
+          name: artifact_name
+          required: true
+          schema:
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateLifecycleRequest'
+        required: true
+      responses:
+        '200':
+          description: OK (response schema from the ngcsdk 4.36.6 data class Response)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: The artifact or collection does not exist, or the API is disabled
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Too many requests
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Internal Error
+      summary: Update artifact lifecycle
+      tags:
+        - Publish
   /{artifact_type}/{artifact_name}/release-type:
     put:
       description: Updates the release type (for example GA, EA, beta) of an artifact version within the specified organization and optional team.
@@ -12318,6 +12851,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -12399,6 +12933,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -12485,6 +13020,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -12560,6 +13096,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -12640,6 +13177,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -12693,6 +13231,86 @@ paths:
       summary: Undo publishing of product artifacts
       tags:
         - Publish
+  /{artifact_type}/{artifact_name}/support:
+    patch:
+      description: Partially updates the support fields of a model, resource, helm chart, or collection. An omitted key is left unchanged and an empty value removes the key. Every item needs a value, keys must be unique, and the stored support fields can have at most 50 keys. endOfSupportDate, endOfLifeDate, and endOfAvailabilityDate must be UTC dates in the form yyyy-MM-ddTHH:mm:ss.SSSZ, and endOfSupportDate requires an artifactReleaseType of FEATURE, PRODUCTION, or LTSB. Collections require the publishCollection scope; other artifacts require publishArtifact.
+      operationId: updateArtifactSupport
+      parameters:
+        - description: Artifact type
+          in: path
+          name: artifact_type
+          required: true
+          schema:
+            enum:
+              - helm-charts
+              - models
+              - resources
+              - collections
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+        - description: Artifact name
+          in: path
+          name: artifact_name
+          required: true
+          schema:
+            format: UTF-8
+            maxLength: 262144
+            minLength: 0
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSupportRequest'
+        required: true
+      responses:
+        '200':
+          description: OK (response schema from the ngcsdk 4.36.6 data class Response)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Unauthorized
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Forbidden
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: The artifact or collection does not exist, or the API is disabled
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Too many requests
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+          description: Internal Error
+      summary: Update artifact support
+      tags:
+        - Publish
   /{artifact_type}/{artifact_name}/terms-of-service:
     put:
       description: Update artifact terms of service
@@ -12715,6 +13333,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -12796,6 +13415,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -12880,6 +13500,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13073,6 +13694,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13179,6 +13801,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13271,6 +13894,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13379,6 +14003,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13456,6 +14081,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13537,6 +14163,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13617,6 +14244,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13703,6 +14331,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13778,6 +14407,7 @@ paths:
               - AGENT
               - API
               - SKILL
+              - PLUGIN
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13877,6 +14507,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -13945,6 +14576,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -14017,6 +14649,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -14088,6 +14721,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -14165,6 +14799,7 @@ paths:
               - apis
               - playbooks
               - skills
+              - plugins
             format: UTF-8
             maxLength: 262144
             minLength: 0
@@ -15506,6 +16141,16 @@ components:
           maxLength: 255
           type: string
       type: object
+    UpdateArtifactReleaseTypeRequest:
+      description: Request to update the release type of a top-level artifact. The version-level release type is unchanged.
+      properties:
+        artifactReleaseType:
+          description: 'Artifact release type: EA, BETA, GA, FEATURE, PRODUCTION, or LTSB. An empty string clears it.'
+          pattern: ^(|EA|BETA|GA|FEATURE|PRODUCTION|LTSB)$
+          type: string
+      required:
+        - artifactReleaseType
+      type: object
     ArtifactCatalogFlags:
       description: Artifact Catalog Flags object
       properties:
@@ -15638,6 +16283,33 @@ components:
         - licenseId
         - licenseVersion
       type: object
+    UpdateLifecycleRequest:
+      description: Partial update of the lifecycle state of a model, resource, helm chart, or collection. Every field is optional, but at least one is required. An omitted field is left unchanged and an empty string clears a date or message. lifecycleState cannot be cleared; set it to ACTIVE instead. Dates are UTC in the form yyyy-MM-ddTHH:mm:ss.SSSZ, for example 2027-01-01T00:00:00.000Z.
+      properties:
+        deprecatedDate:
+          description: UTC date when the artifact is or was deprecated. An empty string clears it.
+          pattern: ^(|\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d{3}Z)$
+          type: string
+        deprecationMessage:
+          description: Migration guidance shown to customers, for example which artifact to use instead. An empty string clears it.
+          maxLength: 2000
+          type: string
+        lifecycleState:
+          description: Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE.
+          enum:
+            - ACTIVE
+            - DEPRECATED
+            - RECALLED
+          type: string
+        recalledDate:
+          description: UTC date when the artifact is or was recalled. An empty string clears it.
+          pattern: ^(|\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d{3}Z)$
+          type: string
+        recalledMessage:
+          description: Reason for the recall shown to customers. An empty string clears it.
+          maxLength: 2000
+          type: string
+      type: object
     UpdateReleaseTypeRequest:
       description: Request to update release type of an artifact version
       properties:
@@ -15680,6 +16352,16 @@ components:
           items:
             pattern: ^[a-zA-Z]+[a-zA-Z0-9-.+_\s]+
             type: string
+          type: array
+      type: object
+    UpdateSupportRequest:
+      description: 'Partial update of the support information of a model, resource, helm chart, or collection. Keys are merged into the stored support fields: an omitted key is left unchanged and an empty value removes the key.'
+      properties:
+        support:
+          items:
+            $ref: '#/components/schemas/SupportAttribute'
+            maxItems: 50
+          maxItems: 50
           type: array
       type: object
     UpdateArtifactVersionConfigs:
@@ -15915,6 +16597,7 @@ components:
             - AGENT
             - API
             - SKILL
+            - PLUGIN
           type: string
         description:
           description: Description of the artifact
@@ -15969,6 +16652,16 @@ components:
             - EXCLUSIVE
             - NOT_LISTED
           type: string
+        artifactReleaseType:
+          description: Release type enum for the artifact version in the product lifecycle.
+          enum:
+            - BETA
+            - GA
+            - EA
+            - FEATURE
+            - PRODUCTION
+            - LTSB
+          type: string
         attributes:
           items:
             $ref: '#/components/schemas/ArtifactAttribute'
@@ -16010,6 +16703,14 @@ components:
           description: Creation date in ISO-8601 format
           pattern: \d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+Z
           type: string
+        deprecatedDate:
+          description: UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ
+          pattern: ^\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d{3}Z$
+          type: string
+        deprecationMessage:
+          description: Migration guidance for customers, for example which artifact to use instead
+          maxLength: 2000
+          type: string
         description:
           description: Description of the collection
           type: string
@@ -16027,6 +16728,13 @@ components:
             pattern: ^[a-zA-Z]+[a-zA-Z0-9-.+_\s]+
             type: string
           type: array
+        lifecycleState:
+          description: Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE.
+          enum:
+            - ACTIVE
+            - DEPRECATED
+            - RECALLED
+          type: string
         logo:
           description: URL for the logo image
           type: string
@@ -16051,6 +16759,14 @@ components:
         publisher:
           description: Organization that published this collection
           type: string
+        recalledDate:
+          description: UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ
+          pattern: ^\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d{3}Z$
+          type: string
+        recalledMessage:
+          description: Reason for the recall
+          maxLength: 2000
+          type: string
         shortDescription:
           description: Short description of the collection
           type: string
@@ -16058,6 +16774,16 @@ components:
           description: Total count of collection items
           format: int64
           type: integer
+        support:
+          items:
+            $ref: '#/components/schemas/SupportAttribute'
+          type: array
+        supportStatus:
+          description: Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts.
+          enum:
+            - SUPPORTED
+            - UNSUPPORTED
+          type: string
         teamName:
           description: Name of the team that the collection belongs to
           type: string
@@ -16124,6 +16850,16 @@ components:
             - EXCLUSIVE
             - NOT_LISTED
           type: string
+        artifactReleaseType:
+          description: Release type enum for the artifact version in the product lifecycle.
+          enum:
+            - BETA
+            - GA
+            - EA
+            - FEATURE
+            - PRODUCTION
+            - LTSB
+          type: string
         artifactType:
           description: Artifact type
           enum:
@@ -16138,6 +16874,7 @@ components:
             - AGENT
             - API
             - SKILL
+            - PLUGIN
           type: string
         attributes:
           items:
@@ -16155,6 +16892,14 @@ components:
         createdDate:
           description: Creation date in ISO-8601 format
           pattern: \d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+Z
+          type: string
+        deprecatedDate:
+          description: UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ
+          pattern: ^\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d{3}Z$
+          type: string
+        deprecationMessage:
+          description: Migration guidance for customers, for example which artifact to use instead
+          maxLength: 2000
           type: string
         description:
           description: Description of the helm chart
@@ -16196,6 +16941,13 @@ components:
           items:
             $ref: '#/components/schemas/LicenseMetadata'
           type: array
+        lifecycleState:
+          description: Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE.
+          enum:
+            - ACTIVE
+            - DEPRECATED
+            - RECALLED
+          type: string
         logo:
           description: URL for the logo image
           type: string
@@ -16223,11 +16975,29 @@ components:
         publisher:
           description: Organization that published this helm chart
           type: string
+        recalledDate:
+          description: UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ
+          pattern: ^\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d{3}Z$
+          type: string
+        recalledMessage:
+          description: Reason for the recall
+          maxLength: 2000
+          type: string
         safetyAndSecurity:
           description: Text for describing the safety and security in the artifact
           type: string
         shortDescription:
           description: Short description of the helm chart
+          type: string
+        support:
+          items:
+            $ref: '#/components/schemas/SupportAttribute'
+          type: array
+        supportStatus:
+          description: Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts.
+          enum:
+            - SUPPORTED
+            - UNSUPPORTED
           type: string
         teamName:
           description: Name of the team that the helm chart belongs to
@@ -16326,6 +17096,16 @@ components:
         application:
           description: Application of the model
           type: string
+        artifactReleaseType:
+          description: Release type enum for the artifact version in the product lifecycle.
+          enum:
+            - BETA
+            - GA
+            - EA
+            - FEATURE
+            - PRODUCTION
+            - LTSB
+          type: string
         bias:
           description: Text describing bias in the model
           type: string
@@ -16338,6 +17118,14 @@ components:
         createdDate:
           description: Creation date in ISO-8601 format
           pattern: \d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+Z
+          type: string
+        deprecatedDate:
+          description: UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ
+          pattern: ^\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d{3}Z$
+          type: string
+        deprecationMessage:
+          description: Migration guidance for customers, for example which artifact to use instead
+          maxLength: 2000
           type: string
         description:
           description: Description of the model
@@ -16395,6 +17183,13 @@ components:
           items:
             $ref: '#/components/schemas/LicenseMetadata'
           type: array
+        lifecycleState:
+          description: Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE.
+          enum:
+            - ACTIVE
+            - DEPRECATED
+            - RECALLED
+          type: string
         logo:
           description: URL for the logo image
           type: string
@@ -16430,11 +17225,29 @@ components:
         publisher:
           description: organization that published the repository
           type: string
+        recalledDate:
+          description: UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ
+          pattern: ^\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d{3}Z$
+          type: string
+        recalledMessage:
+          description: Reason for the recall
+          maxLength: 2000
+          type: string
         safetyAndSecurity:
           description: Text for describing the safety and security in the model
           type: string
         shortDescription:
           description: Short description of the model
+          type: string
+        support:
+          items:
+            $ref: '#/components/schemas/SupportAttribute'
+          type: array
+        supportStatus:
+          description: Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts.
+          enum:
+            - SUPPORTED
+            - UNSUPPORTED
           type: string
         teamName:
           description: Name of the team that the model belongs to
@@ -16741,6 +17554,16 @@ components:
             - QUESTION_ANSWERING
             - CONTENT_GENERATION
           type: string
+        artifactReleaseType:
+          description: Release type enum for the artifact version in the product lifecycle.
+          enum:
+            - BETA
+            - GA
+            - EA
+            - FEATURE
+            - PRODUCTION
+            - LTSB
+          type: string
         builtBy:
           description: Organization that built the recipe
           type: string
@@ -16750,6 +17573,14 @@ components:
         createdDate:
           description: Creation date in ISO-8601 format
           pattern: \d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d+Z
+          type: string
+        deprecatedDate:
+          description: UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ
+          pattern: ^\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d{3}Z$
+          type: string
+        deprecationMessage:
+          description: Migration guidance for customers, for example which artifact to use instead
+          maxLength: 2000
           type: string
         description:
           description: Description of the recipe
@@ -16789,6 +17620,13 @@ components:
           items:
             $ref: '#/components/schemas/LicenseMetadata'
           type: array
+        lifecycleState:
+          description: Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE.
+          enum:
+            - ACTIVE
+            - DEPRECATED
+            - RECALLED
+          type: string
         logo:
           description: URL for the logo image
           type: string
@@ -16830,6 +17668,14 @@ components:
         quickStartGuide:
           description: Text with a guide to getting started
           type: string
+        recalledDate:
+          description: UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ
+          pattern: ^\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d\.\d{3}Z$
+          type: string
+        recalledMessage:
+          description: Reason for the recall
+          maxLength: 2000
+          type: string
         relatedModels:
           items:
             $ref: '#/components/schemas/Model'
@@ -16839,6 +17685,16 @@ components:
           type: string
         shortDescription:
           description: Short description of the recipe
+          type: string
+        support:
+          items:
+            $ref: '#/components/schemas/SupportAttribute'
+          type: array
+        supportStatus:
+          description: Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts.
+          enum:
+            - SUPPORTED
+            - UNSUPPORTED
           type: string
         teamName:
           description: Name of the team that the recipe belongs to
@@ -17026,6 +17882,7 @@ components:
             - AGENT
             - API
             - SKILL
+            - PLUGIN
           type: string
         displayName:
           description: Display name of the artifact
@@ -17083,6 +17940,19 @@ components:
           description: Capacity in GB
           format: int64
           type: integer
+      type: object
+    SupportAttribute:
+      description: Support field as a key-value pair, for example supportType, endOfSupportDate, or supportUrl
+      properties:
+        key:
+          maxLength: 64
+          minLength: 1
+          type: string
+        value:
+          maxLength: 2000
+          type: string
+      required:
+        - key
       type: object
     File:
       description: File object

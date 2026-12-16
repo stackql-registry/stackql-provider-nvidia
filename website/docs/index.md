@@ -13,21 +13,22 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, provision and manage the NVIDIA NGC control plane using SQL - NVIDIA Cloud Functions (functions, versions, deployments, cluster groups and GPUs, sharing grants), the NGC private registry and public catalog (models, resources, helm charts, collections), and NGC organizations, teams and users
+description: Query, provision and manage the NVIDIA NGC control plane using SQL - NVIDIA Cloud Functions (functions, versions, deployments, cluster groups and GPUs, sharing grants), the NGC private registry and public catalog (models, resources, helm charts, collections), and NGC organization roles and user management
 custom_edit_url: null
 image: /img/stackql-nvidia-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 ---
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';
 
-Query, provision and operate the NVIDIA NGC control plane using SQL - NVIDIA Cloud Functions (NVCF: functions and versions, deployments and GPU specifications, cluster groups and GPU inventory, request queues, function sharing grants, HTTP-polling invocation), the NGC private registry (models, resources, recipes, helm charts and other artifacts as metadata, collections, shares, encryption keys), the public NGC catalog (artifact metadata, the GPU and cloud service provider catalogs - readable without an account) and NGC organizations, teams, users, roles and invitations. GPU capacity by cluster group, NVCF function fleet state by deployment specification, function sharing audits and registry estate reports are the queries this provider exists for.
+Query, provision and operate the NVIDIA NGC control plane using SQL - NVIDIA Cloud Functions (NVCF: functions and versions, deployments and GPU specifications, cluster groups and GPU inventory, request queues, function sharing grants, HTTP-polling invocation), the NGC private registry (models, resources, recipes, helm charts and other artifacts as metadata, collections, shares, encryption keys), the public NGC catalog (artifact metadata, the GPU and cloud service provider catalogs - readable without an account) and NGC organization role definitions and user management. GPU capacity by cluster group, NVCF function fleet state by deployment specification, function sharing audits and registry estate reports are the queries this provider exists for.
 
 
 :::info[Provider Summary] 
 
 total services: __7__  
-total resources: __83__  
+total resources: __76__  
 source project: __[stackql-provider-nvidia](https://github.com/stackql-registry/stackql-provider-nvidia)__  
 
 :::
@@ -47,7 +48,7 @@ REGISTRY PULL nvidia;
 
 ## Scope
 
-This provider covers the NGC control plane served from `https://api.ngc.nvidia.com` and, for queue details and invocation, `https://api.nvcf.nvidia.com`: NVIDIA Cloud Functions management (`nvcf_functions`, `nvcf_deployments`, `nvcf_queues`, `nvcf_invocation`), the NGC private registry (`private_registry`), the public catalog (`catalog`) and organization administration (`orgs`). Registry artifacts are surfaced as metadata; binary push and pull of artifact files is the registry data plane and is not mapped. Streaming and gRPC function invocation are not mapped; the HTTP-polling form is. Container images are served by the separate container registry API, whose definition NVIDIA does not publish, and are not in this provider. NVIDIA's official Terraform provider (`NVIDIA/terraform-provider-ngc`) covers NVCF functions and telemetry endpoints; the surface here is generated mechanically from the published NVCF OpenAPI document and the NGC API definitions behind the NGC API explorer (335 operations across 7 services and 82 resources, plus the `vw_gpu_capacity` view), with response schemas for the registry taken from the `ngcsdk` Python SDK's data classes.
+This provider covers the NGC control plane served from `https://api.ngc.nvidia.com` and, for queue details and invocation, `https://api.nvcf.nvidia.com`: NVIDIA Cloud Functions management (`nvcf_functions`, `nvcf_deployments`, `nvcf_queues`, `nvcf_invocation`), the NGC private registry (`private_registry`), the public catalog (`catalog`) and organization administration (`orgs`). Registry artifacts are surfaced as metadata; binary push and pull of artifact files is the registry data plane and is not mapped. Streaming and gRPC function invocation are not mapped; the HTTP-polling form is. Container images are served by the separate container registry API, whose definition NVIDIA does not publish, and are not in this provider. NVIDIA's official Terraform provider (`NVIDIA/terraform-provider-ngc`) covers NVCF functions and telemetry endpoints; the surface here is generated mechanically from the published NVCF OpenAPI document and the NGC API definitions behind the NGC API explorer (309 operations across 7 services and 75 resources, plus the `vw_gpu_capacity` view), with response schemas for the registry taken from the `ngcsdk` Python SDK's data classes.
 
 ## Authentication
 
@@ -95,11 +96,7 @@ SELECT name, display_name, framework, latest_version_id_str, updated_date
 FROM nvidia.private_registry.models;
 ```
 
-A `WHERE org_name = '...'` value always takes precedence over the environment, which is how a single session addresses several organizations. With the variable unset, `org_name` is a required parameter on every org-scoped method (visible in `SHOW METHODS`) and must be supplied per query. To discover the organizations the key can see:
-
-```sql
-SELECT name, display_name, type FROM nvidia.orgs.orgs;
-```
+A `WHERE org_name = '...'` value always takes precedence over the environment, which is how a single session addresses several organizations. With the variable unset, `org_name` is a required parameter on every org-scoped method (visible in `SHOW METHODS`) and must be supplied per query.
 
 Team-scoped registry paths are exposed as `*_by_team` methods on the same resources - add `team_name` to the `WHERE` clause and the team-scoped operation is selected:
 
@@ -209,7 +206,7 @@ ORDER BY updated_date DESC;
 
 ### Generic registry artifacts
 
-Helm charts, endpoints, blueprints, agents, playbooks, APIs and skills through the generic artifacts resource (`artifact_type` takes the plural path segment: `helm-charts`, `endpoints`, `agents`, `blueprints`, `apis`, `playbooks`, `skills`; models, resources and recipes have their own resources):
+Helm charts, endpoints, blueprints, agents, playbooks, APIs, skills and plugins through the generic artifacts resource (`artifact_type` takes the plural path segment: `helm-charts`, `endpoints`, `agents`, `blueprints`, `apis`, `playbooks`, `skills`, `plugins`; models, resources and recipes have their own resources):
 
 ```sql
 SELECT name, display_name, latest_version_id_str, updated_date
@@ -230,14 +227,13 @@ SELECT display_name, pci_device_id, memory_size_gb, form_factor
 FROM nvidia.catalog.gpus;
 ```
 
-### Organization membership
+### Organization roles
 
-Users in the organization with their roles:
+The role definitions NGC grants within an organization, with the actions each allows:
 
 ```sql
-SELECT email, name, is_active, last_login_date,
-       json_extract(roles, '$[0].orgRoles') AS org_roles
-FROM nvidia.orgs.users;
+SELECT name, display_name, short_display_name, allowed_actions
+FROM nvidia.orgs.roles;
 ```
 
 ### Provisioning a function

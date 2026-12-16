@@ -5,9 +5,8 @@ Exercises the salient resources against a real NGC organization, tiered by
 what the credentials can reach:
 
   tier 1  public catalog reads (models, GPU catalog) - no org needed
-  tier 2  organization and private registry reads (orgs, current user,
-          users, teams, registry models, team-scoped twins when NGC_TEAM is
-          set) and a cheap, self-cleaning registry model INSERT / UPDATE /
+  tier 2  organization and private registry reads (org role definitions,
+          registry models, team-scoped twins when NGC_TEAM is set) and a cheap, self-cleaning registry model INSERT / UPDATE /
           DELETE lifecycle (metadata only - free)
   tier 3  NVCF reads (functions, function ids, cluster groups and GPUs)
           and a function INSERT / version get / authorization list / DELETE
@@ -237,17 +236,14 @@ class Smoke:
         self.step("catalog collections", "SELECT name, org_name, display_name FROM nvidia.catalog.collections LIMIT 5")
 
         print(f"== tier 2: organization {self.org} ==")
-        self.step("current user ($.user)", "SELECT email, name FROM nvidia.orgs.current_user", expect_rows=True)
-        self.step("orgs the key can see", "SELECT name, display_name, type FROM nvidia.orgs.orgs", expect_rows=True, contains=self.org)
-        self.step("org get (root path, WHERE org_name)", f"SELECT name, display_name FROM nvidia.orgs.orgs WHERE org_name = '{self.org}'", expect_rows=True)
-        self.step("org users (NGC_ORG resolved, paginated)", "SELECT email, name, is_active FROM nvidia.orgs.users", expect_rows=True)
-        self.step("org teams", "SELECT name, description FROM nvidia.orgs.teams")
+        # the 2026-12-16 NGC definition keeps only /roles and the user
+        # create / remove routes of the organization surface (NOTES.md item 25)
+        self.step("org role definitions ($.roles)", "SELECT name, display_name FROM nvidia.orgs.roles", expect_rows=True)
         self.step("registry models (NGC_ORG resolved)", "SELECT name, framework, latest_version_id_str, updated_date FROM nvidia.private_registry.models")
         self.step("registry artifacts (helm-charts, generic resource)", "SELECT name, display_name, updated_date FROM nvidia.private_registry.artifacts WHERE artifact_type = 'helm-charts'")
         self.step("registry collections", "SELECT name, display_name FROM nvidia.private_registry.collections")
         if self.team:
             self.step("registry models by team (*_by_team twin)", f"SELECT name FROM nvidia.private_registry.models WHERE team_name = '{self.team}'")
-            self.step("team members", f"SELECT email, name FROM nvidia.orgs.team_members WHERE team_name = '{self.team}'")
         else:
             self.skip("registry models by team", "NGC_TEAM not set")
 

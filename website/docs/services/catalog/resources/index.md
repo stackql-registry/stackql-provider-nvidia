@@ -9,7 +9,7 @@ keywords:
   - infrastructure_as_code
   - configuration_as_data
   - cloud inventory
-description: Query, deploy and manage nvidia resources using SQL
+description: "Query, deploy and manage the resources resource in the nvidia catalog service using SQL"
 custom_edit_url: null
 image: /img/stackql-nvidia-provider-featured-image.png
 ---
@@ -92,6 +92,11 @@ The following fields are returned by `SELECT` queries:
     <td> (CLASSIFICATION, OBJECT_DETECTION, SEGMENTATION, TRANSLATION, TEXT_TO_SPEECH, RECOMMENDER, SENTIMENT, NLP, KUBEFLOW_PIPELINE, OTHER, SPEAKER_VERIFICATION, PUNCTUATION_AND_CAPITALIZATION, DIALOG_STATE_TRACKING, SPEAKER_DIARIZATION, SPEAKER_RECOGNITION, SPEECH_SYNTHESIS, VOICE_ACTIVITY_DETECTION, SPEECH_RECOGNITION, LANGUAGE_MODELING, NAMED_ENTITY_RECOGNITION, TEXT_CLASSIFICATION, TEXT_PROCESSING, QUESTION_ANSWERING, CONTENT_GENERATION)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="artifact_release_type" /></td>
+    <td><code>string</code></td>
+    <td>Release type enum for the artifact version in the product lifecycle. (BETA, GA, EA, FEATURE, PRODUCTION, LTSB) (wire: artifactReleaseType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="built_by" /></td>
     <td><code>string</code></td>
     <td>Organization that built the recipe (wire: builtBy)</td>
@@ -105,6 +110,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_date" /></td>
     <td><code>string</code></td>
     <td>Creation date in ISO-8601 format (pattern: &lt;code&gt;\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d+Z&lt;/code&gt;) (wire: createdDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecated_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: deprecatedDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecation_message" /></td>
+    <td><code>string</code></td>
+    <td>Migration guidance for customers, for example which artifact to use instead (wire: deprecationMessage)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -152,6 +167,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: licenseTerms)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lifecycle_state" /></td>
+    <td><code>string</code></td>
+    <td>Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE. (ACTIVE, DEPRECATED, RECALLED) (wire: lifecycleState)</td>
+</tr>
+<tr>
     <td><CopyableCode code="logo" /></td>
     <td><code>string</code></td>
     <td>URL for the logo image</td>
@@ -197,6 +217,16 @@ The following fields are returned by `SELECT` queries:
     <td>Text with a guide to getting started (wire: quickStartGuide)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="recalled_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: recalledDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="recalled_message" /></td>
+    <td><code>string</code></td>
+    <td>Reason for the recall (wire: recalledMessage)</td>
+</tr>
+<tr>
     <td><CopyableCode code="related_models" /></td>
     <td><code>array</code></td>
     <td> (wire: relatedModels)</td>
@@ -210,6 +240,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="short_description" /></td>
     <td><code>string</code></td>
     <td>Short description of the recipe (wire: shortDescription)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="support" /></td>
+    <td><code>array</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="support_status" /></td>
+    <td><code>string</code></td>
+    <td>Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts. (SUPPORTED, UNSUPPORTED) (wire: supportStatus)</td>
 </tr>
 <tr>
     <td><CopyableCode code="training_framework" /></td>
@@ -276,6 +316,11 @@ The following fields are returned by `SELECT` queries:
     <td> (CLASSIFICATION, OBJECT_DETECTION, SEGMENTATION, TRANSLATION, TEXT_TO_SPEECH, RECOMMENDER, SENTIMENT, NLP, KUBEFLOW_PIPELINE, OTHER, SPEAKER_VERIFICATION, PUNCTUATION_AND_CAPITALIZATION, DIALOG_STATE_TRACKING, SPEAKER_DIARIZATION, SPEAKER_RECOGNITION, SPEECH_SYNTHESIS, VOICE_ACTIVITY_DETECTION, SPEECH_RECOGNITION, LANGUAGE_MODELING, NAMED_ENTITY_RECOGNITION, TEXT_CLASSIFICATION, TEXT_PROCESSING, QUESTION_ANSWERING, CONTENT_GENERATION)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="artifact_release_type" /></td>
+    <td><code>string</code></td>
+    <td>Release type enum for the artifact version in the product lifecycle. (BETA, GA, EA, FEATURE, PRODUCTION, LTSB) (wire: artifactReleaseType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="built_by" /></td>
     <td><code>string</code></td>
     <td>Organization that built the recipe (wire: builtBy)</td>
@@ -289,6 +334,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_date" /></td>
     <td><code>string</code></td>
     <td>Creation date in ISO-8601 format (pattern: &lt;code&gt;\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d+Z&lt;/code&gt;) (wire: createdDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecated_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: deprecatedDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecation_message" /></td>
+    <td><code>string</code></td>
+    <td>Migration guidance for customers, for example which artifact to use instead (wire: deprecationMessage)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -336,6 +391,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: licenseTerms)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lifecycle_state" /></td>
+    <td><code>string</code></td>
+    <td>Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE. (ACTIVE, DEPRECATED, RECALLED) (wire: lifecycleState)</td>
+</tr>
+<tr>
     <td><CopyableCode code="logo" /></td>
     <td><code>string</code></td>
     <td>URL for the logo image</td>
@@ -381,6 +441,16 @@ The following fields are returned by `SELECT` queries:
     <td>Text with a guide to getting started (wire: quickStartGuide)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="recalled_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: recalledDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="recalled_message" /></td>
+    <td><code>string</code></td>
+    <td>Reason for the recall (wire: recalledMessage)</td>
+</tr>
+<tr>
     <td><CopyableCode code="related_models" /></td>
     <td><code>array</code></td>
     <td> (wire: relatedModels)</td>
@@ -394,6 +464,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="short_description" /></td>
     <td><code>string</code></td>
     <td>Short description of the recipe (wire: shortDescription)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="support" /></td>
+    <td><code>array</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="support_status" /></td>
+    <td><code>string</code></td>
+    <td>Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts. (SUPPORTED, UNSUPPORTED) (wire: supportStatus)</td>
 </tr>
 <tr>
     <td><CopyableCode code="training_framework" /></td>
@@ -460,6 +540,11 @@ The following fields are returned by `SELECT` queries:
     <td> (CLASSIFICATION, OBJECT_DETECTION, SEGMENTATION, TRANSLATION, TEXT_TO_SPEECH, RECOMMENDER, SENTIMENT, NLP, KUBEFLOW_PIPELINE, OTHER, SPEAKER_VERIFICATION, PUNCTUATION_AND_CAPITALIZATION, DIALOG_STATE_TRACKING, SPEAKER_DIARIZATION, SPEAKER_RECOGNITION, SPEECH_SYNTHESIS, VOICE_ACTIVITY_DETECTION, SPEECH_RECOGNITION, LANGUAGE_MODELING, NAMED_ENTITY_RECOGNITION, TEXT_CLASSIFICATION, TEXT_PROCESSING, QUESTION_ANSWERING, CONTENT_GENERATION)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="artifact_release_type" /></td>
+    <td><code>string</code></td>
+    <td>Release type enum for the artifact version in the product lifecycle. (BETA, GA, EA, FEATURE, PRODUCTION, LTSB) (wire: artifactReleaseType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="built_by" /></td>
     <td><code>string</code></td>
     <td>Organization that built the recipe (wire: builtBy)</td>
@@ -473,6 +558,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_date" /></td>
     <td><code>string</code></td>
     <td>Creation date in ISO-8601 format (pattern: &lt;code&gt;\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d+Z&lt;/code&gt;) (wire: createdDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecated_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: deprecatedDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecation_message" /></td>
+    <td><code>string</code></td>
+    <td>Migration guidance for customers, for example which artifact to use instead (wire: deprecationMessage)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -520,6 +615,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: licenseTerms)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lifecycle_state" /></td>
+    <td><code>string</code></td>
+    <td>Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE. (ACTIVE, DEPRECATED, RECALLED) (wire: lifecycleState)</td>
+</tr>
+<tr>
     <td><CopyableCode code="logo" /></td>
     <td><code>string</code></td>
     <td>URL for the logo image</td>
@@ -565,6 +665,16 @@ The following fields are returned by `SELECT` queries:
     <td>Text with a guide to getting started (wire: quickStartGuide)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="recalled_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: recalledDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="recalled_message" /></td>
+    <td><code>string</code></td>
+    <td>Reason for the recall (wire: recalledMessage)</td>
+</tr>
+<tr>
     <td><CopyableCode code="related_models" /></td>
     <td><code>array</code></td>
     <td> (wire: relatedModels)</td>
@@ -578,6 +688,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="short_description" /></td>
     <td><code>string</code></td>
     <td>Short description of the recipe (wire: shortDescription)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="support" /></td>
+    <td><code>array</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="support_status" /></td>
+    <td><code>string</code></td>
+    <td>Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts. (SUPPORTED, UNSUPPORTED) (wire: supportStatus)</td>
 </tr>
 <tr>
     <td><CopyableCode code="training_framework" /></td>
@@ -613,14 +733,14 @@ The following methods are available for this resource:
     <td><a href="#get_by_team"><CopyableCode code="get_by_team" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-org_name"><code>org_name</code></a>, <a href="#parameter-team_name"><code>team_name</code></a>, <a href="#parameter-recipe_name"><code>recipe_name</code></a></td>
-    <td><a href="#parameter-resolve_labels"><code>resolve_labels</code></a>, <a href="#parameter-remove_unresolved_labels"><code>remove_unresolved_labels</code></a></td>
+    <td><a href="#parameter-resolve_labels"><code>resolve_labels</code></a>, <a href="#parameter-remove_unresolved_labels"><code>remove_unresolved_labels</code></a>, <a href="#parameter-include_lifecycle_labels"><code>include_lifecycle_labels</code></a></td>
     <td>Get recipe details in team as guest</td>
 </tr>
 <tr>
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-org_name"><code>org_name</code></a>, <a href="#parameter-recipe_name"><code>recipe_name</code></a></td>
-    <td><a href="#parameter-resolve_labels"><code>resolve_labels</code></a>, <a href="#parameter-remove_unresolved_labels"><code>remove_unresolved_labels</code></a></td>
+    <td><a href="#parameter-resolve_labels"><code>resolve_labels</code></a>, <a href="#parameter-remove_unresolved_labels"><code>remove_unresolved_labels</code></a>, <a href="#parameter-include_lifecycle_labels"><code>include_lifecycle_labels</code></a></td>
     <td>Get recipe details in org as guest</td>
 </tr>
 <tr>
@@ -660,6 +780,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="team_name" /></td>
     <td><code>string (UTF-8)</code></td>
     <td>Team name</td>
+</tr>
+<tr id="parameter-include_lifecycle_labels">
+    <td><CopyableCode code="include_lifecycle_labels" /></td>
+    <td><code>boolean</code></td>
+    <td>Include the lifecycle state label in labels</td>
 </tr>
 <tr id="parameter-page_number">
     <td><CopyableCode code="page_number" /></td>
@@ -708,9 +833,12 @@ team_name,
 access_type,
 advanced,
 application,
+artifact_release_type,
 built_by,
 can_guest_download,
 created_date,
+deprecated_date,
+deprecation_message,
 description,
 has_signed_version,
 is_favourite,
@@ -720,6 +848,7 @@ labels,
 latest_version_id_str,
 latest_version_size_in_bytes,
 license_terms,
+lifecycle_state,
 logo,
 model_format,
 performance,
@@ -729,9 +858,13 @@ product_names,
 public_dataset_used,
 publisher,
 quick_start_guide,
+recalled_date,
+recalled_message,
 related_models,
 setup,
 short_description,
+support,
+support_status,
 training_framework,
 updated_date
 FROM nvidia.catalog.resources
@@ -740,6 +873,7 @@ AND team_name = '{{ team_name }}' -- required
 AND recipe_name = '{{ recipe_name }}' -- required
 AND resolve_labels = '{{ resolve_labels }}'
 AND remove_unresolved_labels = '{{ remove_unresolved_labels }}'
+AND include_lifecycle_labels = '{{ include_lifecycle_labels }}'
 ;
 ```
 </TabItem>
@@ -757,9 +891,12 @@ team_name,
 access_type,
 advanced,
 application,
+artifact_release_type,
 built_by,
 can_guest_download,
 created_date,
+deprecated_date,
+deprecation_message,
 description,
 has_signed_version,
 is_favourite,
@@ -769,6 +906,7 @@ labels,
 latest_version_id_str,
 latest_version_size_in_bytes,
 license_terms,
+lifecycle_state,
 logo,
 model_format,
 performance,
@@ -778,9 +916,13 @@ product_names,
 public_dataset_used,
 publisher,
 quick_start_guide,
+recalled_date,
+recalled_message,
 related_models,
 setup,
 short_description,
+support,
+support_status,
 training_framework,
 updated_date
 FROM nvidia.catalog.resources
@@ -788,6 +930,7 @@ WHERE org_name = '{{ org_name }}' -- required
 AND recipe_name = '{{ recipe_name }}' -- required
 AND resolve_labels = '{{ resolve_labels }}'
 AND remove_unresolved_labels = '{{ remove_unresolved_labels }}'
+AND include_lifecycle_labels = '{{ include_lifecycle_labels }}'
 ;
 ```
 </TabItem>
@@ -805,9 +948,12 @@ team_name,
 access_type,
 advanced,
 application,
+artifact_release_type,
 built_by,
 can_guest_download,
 created_date,
+deprecated_date,
+deprecation_message,
 description,
 has_signed_version,
 is_favourite,
@@ -817,6 +963,7 @@ labels,
 latest_version_id_str,
 latest_version_size_in_bytes,
 license_terms,
+lifecycle_state,
 logo,
 model_format,
 performance,
@@ -826,9 +973,13 @@ product_names,
 public_dataset_used,
 publisher,
 quick_start_guide,
+recalled_date,
+recalled_message,
 related_models,
 setup,
 short_description,
+support,
+support_status,
 training_framework,
 updated_date
 FROM nvidia.catalog.resources

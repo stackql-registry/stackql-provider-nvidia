@@ -6,7 +6,7 @@
         "docsPage": "https://docs.nvidia.com/nvcf/api",
         "openapi": "3.1.0",
         "title": "Cloud Functions",
-        "specVersion": "2.261.2"
+        "specVersion": "2.266.5"
       }
     },
     "ngc_models.json": {
@@ -32,7 +32,7 @@
         "explorerName": "KASv1 API (Deprecated)",
         "openapi": "3.0.1",
         "title": "NGC API Documentation",
-        "specVersion": "v3.249.17"
+        "specVersion": "v3.250.23"
       }
     }
   },
@@ -55,31 +55,31 @@
       "Org Mgmt Service API": {
         "url": "https://oms.ngc.nvidia.com/v3/openapi",
         "status": "unreachable",
-        "error": "https://oms.ngc.nvidia.com/v3/openapi: fetch failed",
+        "error": "https://oms.ngc.nvidia.com/v3/openapi: HTTP 403",
         "note": "organization management"
       },
       "User IAM Sevice API": {
         "url": "https://uis.ngc.nvidia.com/v3/openapi",
         "status": "unreachable",
-        "error": "https://uis.ngc.nvidia.com/v3/openapi: fetch failed",
+        "error": "https://uis.ngc.nvidia.com/v3/openapi: HTTP 403",
         "note": "user identity and access management (name spelled sic in the explorer)"
       },
       "Search API": {
         "url": "https://search.ngc.nvidia.com/v3/api-docs",
         "status": "unreachable",
-        "error": "https://search.ngc.nvidia.com/v3/api-docs: fetch failed; https://api.ngc.nvidia.com/v3/search/api-docs: HTTP 401",
+        "error": "https://search.ngc.nvidia.com/v3/api-docs: HTTP 403; https://api.ngc.nvidia.com/v3/search/api-docs: HTTP 401",
         "note": "catalog/registry search"
       },
       "Metadata API": {
         "url": "https://meta.ngc.nvidia.com/v3/api-docs",
         "status": "unreachable",
-        "error": "https://meta.ngc.nvidia.com/v3/api-docs: fetch failed; https://api.ngc.nvidia.com/v3/meta/api-docs: HTTP 401",
+        "error": "https://meta.ngc.nvidia.com/v3/api-docs: HTTP 403; https://api.ngc.nvidia.com/v3/meta/api-docs: HTTP 401",
         "note": "artifact metadata"
       },
       "Publishing API": {
         "url": "https://publishing.ngc.nvidia.com/v3/api-docs",
         "status": "unreachable",
-        "error": "https://publishing.ngc.nvidia.com/v3/api-docs: fetch failed",
+        "error": "https://publishing.ngc.nvidia.com/v3/api-docs: HTTP 403",
         "note": "artifact publishing"
       },
       "Fleet Command API": {
