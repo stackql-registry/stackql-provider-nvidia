@@ -554,10 +554,12 @@
             ]
           },
           "helmChartServiceName": {
-            "description": "Helm Chart Service Name is required when helmChart property is specified\n",
+            "description": "Helm Chart Service Name is required when helmChart property is specified. It must be\na DNS label: letters, digits, and hyphens, starting and ending with a letter or digit.\n",
+            "example": "entrypoint",
             "format": "UTF-8",
-            "maxLength": 262144,
+            "maxLength": 63,
             "minLength": 0,
+            "pattern": "^([a-z0-9A-Z]([a-z0-9A-Z\\-]*[a-z0-9A-Z])?)?$",
             "type": [
               "string",
               "null"
@@ -1680,6 +1682,30 @@
         },
         "type": "object"
       },
+      "InvocableFunctionDto": {
+        "description": "DTO, with function and version ids, representing an invocable function",
+        "properties": {
+          "id": {
+            "description": "Function id",
+            "format": "uuid",
+            "maxLength": 36,
+            "minLength": 36,
+            "type": "string"
+          },
+          "versionId": {
+            "description": "Function version id",
+            "format": "uuid",
+            "maxLength": 36,
+            "minLength": 36,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "versionId"
+        ],
+        "type": "object"
+      },
       "InvocationTokenRequest": {
         "description": "Request body for issuing a function invocation token",
         "properties": {
@@ -1809,6 +1835,24 @@
             "description": "List of functions",
             "items": {
               "$ref": "#/components/schemas/FunctionDto"
+            },
+            "maxItems": 2147483647,
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "functions"
+        ],
+        "type": "object"
+      },
+      "ListInvocableFunctionsResponse": {
+        "description": "Response body containing list of function and version ids representing invocable functions based on the authorization token",
+        "properties": {
+          "functions": {
+            "description": "Function and version ids of the invocable functions",
+            "items": {
+              "$ref": "#/components/schemas/InvocableFunctionDto"
             },
             "maxItems": 2147483647,
             "minItems": 0,
@@ -1955,6 +1999,17 @@
           "priority": {
             "$ref": "#/components/schemas/PriorityDto",
             "description": "Function-level request priority configuration."
+          },
+          "terminationGracePeriodDuration": {
+            "description": "ISO 8601 duration allowed for an LLM function to terminate. When absent, NVCF sends the configured minimum (PT1M by default) to ICMS at launch.",
+            "example": "PT3M",
+            "format": "UTF-8",
+            "maxLength": 262144,
+            "minLength": 0,
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "type": "object"
@@ -2871,7 +2926,7 @@
     },
     "termsOfService": "https://www.nvidia.com/en-us/legal_info",
     "title": "Cloud Functions",
-    "version": "2.261.2"
+    "version": "2.266.5"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -4226,6 +4281,58 @@
         "summary": "Updates mutable fields of the specified function version.",
         "tags": [
           "Function Management"
+        ]
+      }
+    },
+    "/v2/nvcf/invocable/functions/versions/ids": {
+      "get": {
+        "description": "Lists the function and version ids of the invocable functions based on the  bearer token: function versions in ACTIVE or DEGRADING status that pass the  same account and API key resource checks as function invocation. Requires a  bearer token with 'list_functions' scope in the HTTP Authorization header. ",
+        "operationId": "listInvocableFunctions",
+        "parameters": [
+          {
+            "description": "Query param 'visibility' indicates the kind of functions to be included\n in the response.\n",
+            "in": "query",
+            "name": "visibility",
+            "required": false,
+            "schema": {
+              "default": [
+                "authorized",
+                "private",
+                "public"
+              ],
+              "items": {
+                "enum": [
+                  "authorized",
+                  "private",
+                  "public"
+                ],
+                "format": "UTF-8",
+                "maxLength": 262144,
+                "minLength": 0,
+                "type": "string"
+              },
+              "maxItems": 2147483647,
+              "minItems": 0,
+              "type": "array",
+              "uniqueItems": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListInvocableFunctionsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "List Invocable Functions",
+        "tags": [
+          "Invocable Functions"
         ]
       }
     },
@@ -6135,12 +6242,24 @@
   ],
   "tags": [
     {
-      "description": "Defines function pass-through invocation endpoints where the invocation payload  is passed as-is without any wrapper. All the endpoints defined in this API  require a bearer token with 'invoke_function' scope in the HTTP Authorization  header. ",
-      "name": "Function Invocation"
+      "description": "Defines endpoints to list function version ids based on the bearer token  specified using HTTP Authorization header. The bearer token must have  'list_functions' scope. ",
+      "name": "Invocable Functions"
     },
     {
       "description": "Deprecated. Users can provide assets directly as part of the input during  function invocation. There is no need to upload assets and then include the  asset-id as part of input to the function invocation.  Defines Asset Management endpoints for Account Admins/Users. All the endpoints  defined in this API require a bearer token in the HTTP Authorization header with  'invoke_function' scope.",
       "name": "Asset Management"
+    },
+    {
+      "description": "Deprecated. Please use corresponding ICMS endpoints directly. These endpoints  will be removed.  Defines endpoints to list Cluster Groups and GPUs for Account Admins. All tne  endpoints defined in this API require a bearer token with 'list_cluster_groups'  scope in the HTTP Authorization header.",
+      "name": "Cluster Groups and GPUs"
+    },
+    {
+      "description": "Defines Function Deployment endpoints for Account Admins. All the endpoints defined  in this API require a bearer token with 'deploy_function' scope in the HTTP  Authorization header.",
+      "name": "Function Deployment"
+    },
+    {
+      "description": "Defines function pass-through invocation endpoints where the invocation payload  is passed as-is without any wrapper. All the endpoints defined in this API  require a bearer token with 'invoke_function' scope in the HTTP Authorization  header. ",
+      "name": "Function Invocation"
     },
     {
       "description": "Defines User Ratelimit Management endpoints for Account Admins. All the endpoints  defined in this API require a bearer token with 'update_function' scope in  the HTTP Authorization header. ",
@@ -6157,14 +6276,6 @@
     {
       "description": "Defines Telemetry Management endpoints for Account Admins. All the endpoints  defined in this API require a bearer token or an api-key with appropriate scope in  the HTTP Authorization header. ",
       "name": "Telemetry Management"
-    },
-    {
-      "description": "Deprecated. Please use corresponding ICMS endpoints directly. These endpoints  will be removed.  Defines endpoints to list Cluster Groups and GPUs for Account Admins. All tne  endpoints defined in this API require a bearer token with 'list_cluster_groups'  scope in the HTTP Authorization header.",
-      "name": "Cluster Groups and GPUs"
-    },
-    {
-      "description": "Defines Function Deployment endpoints for Account Admins. All the endpoints defined  in this API require a bearer token with 'deploy_function' scope in the HTTP  Authorization header.",
-      "name": "Function Deployment"
     },
     {
       "description": "Defines User Secret Management endpoints for Account Admins. All the endpoints  defined in this API require a bearer token with 'update_secrets' scope in  the HTTP Authorization header. ",

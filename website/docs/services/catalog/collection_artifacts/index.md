@@ -9,7 +9,7 @@ keywords:
   - infrastructure_as_code
   - configuration_as_data
   - cloud inventory
-description: Query, deploy and manage nvidia resources using SQL
+description: "Query, deploy and manage the collection_artifacts resource in the nvidia catalog service using SQL"
 custom_edit_url: null
 image: /img/stackql-nvidia-provider-featured-image.png
 ---
@@ -91,9 +91,14 @@ The following fields are returned by `SELECT` queries:
     <td> (LISTED, EXCLUSIVE, NOT_LISTED) (wire: accessType)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="artifact_release_type" /></td>
+    <td><code>string</code></td>
+    <td>Release type enum for the artifact version in the product lifecycle. (BETA, GA, EA, FEATURE, PRODUCTION, LTSB) (wire: artifactReleaseType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="artifact_type" /></td>
     <td><code>string</code></td>
-    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL) (wire: artifactType)</td>
+    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL, PLUGIN) (wire: artifactType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
@@ -119,6 +124,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_date" /></td>
     <td><code>string</code></td>
     <td>Creation date in ISO-8601 format (pattern: &lt;code&gt;\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d+Z&lt;/code&gt;) (wire: createdDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecated_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: deprecatedDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecation_message" /></td>
+    <td><code>string</code></td>
+    <td>Migration guidance for customers, for example which artifact to use instead (wire: deprecationMessage)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -166,6 +181,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: licenseTerms)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lifecycle_state" /></td>
+    <td><code>string</code></td>
+    <td>Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE. (ACTIVE, DEPRECATED, RECALLED) (wire: lifecycleState)</td>
+</tr>
+<tr>
     <td><CopyableCode code="logo" /></td>
     <td><code>string</code></td>
     <td>URL for the logo image</td>
@@ -191,6 +211,16 @@ The following fields are returned by `SELECT` queries:
     <td>Organization that published this helm chart</td>
 </tr>
 <tr>
+    <td><CopyableCode code="recalled_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: recalledDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="recalled_message" /></td>
+    <td><code>string</code></td>
+    <td>Reason for the recall (wire: recalledMessage)</td>
+</tr>
+<tr>
     <td><CopyableCode code="safety_and_security" /></td>
     <td><code>string</code></td>
     <td>Text for describing the safety and security in the artifact (wire: safetyAndSecurity)</td>
@@ -199,6 +229,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="short_description" /></td>
     <td><code>string</code></td>
     <td>Short description of the helm chart (wire: shortDescription)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="support" /></td>
+    <td><code>array</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="support_status" /></td>
+    <td><code>string</code></td>
+    <td>Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts. (SUPPORTED, UNSUPPORTED) (wire: supportStatus)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_date" /></td>
@@ -260,9 +300,14 @@ The following fields are returned by `SELECT` queries:
     <td> (LISTED, EXCLUSIVE, NOT_LISTED) (wire: accessType)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="artifact_release_type" /></td>
+    <td><code>string</code></td>
+    <td>Release type enum for the artifact version in the product lifecycle. (BETA, GA, EA, FEATURE, PRODUCTION, LTSB) (wire: artifactReleaseType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="artifact_type" /></td>
     <td><code>string</code></td>
-    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL) (wire: artifactType)</td>
+    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL, PLUGIN) (wire: artifactType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
@@ -288,6 +333,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_date" /></td>
     <td><code>string</code></td>
     <td>Creation date in ISO-8601 format (pattern: &lt;code&gt;\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d+Z&lt;/code&gt;) (wire: createdDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecated_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: deprecatedDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecation_message" /></td>
+    <td><code>string</code></td>
+    <td>Migration guidance for customers, for example which artifact to use instead (wire: deprecationMessage)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -335,6 +390,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: licenseTerms)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lifecycle_state" /></td>
+    <td><code>string</code></td>
+    <td>Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE. (ACTIVE, DEPRECATED, RECALLED) (wire: lifecycleState)</td>
+</tr>
+<tr>
     <td><CopyableCode code="logo" /></td>
     <td><code>string</code></td>
     <td>URL for the logo image</td>
@@ -360,6 +420,16 @@ The following fields are returned by `SELECT` queries:
     <td>Organization that published this helm chart</td>
 </tr>
 <tr>
+    <td><CopyableCode code="recalled_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: recalledDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="recalled_message" /></td>
+    <td><code>string</code></td>
+    <td>Reason for the recall (wire: recalledMessage)</td>
+</tr>
+<tr>
     <td><CopyableCode code="safety_and_security" /></td>
     <td><code>string</code></td>
     <td>Text for describing the safety and security in the artifact (wire: safetyAndSecurity)</td>
@@ -368,6 +438,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="short_description" /></td>
     <td><code>string</code></td>
     <td>Short description of the helm chart (wire: shortDescription)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="support" /></td>
+    <td><code>array</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="support_status" /></td>
+    <td><code>string</code></td>
+    <td>Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts. (SUPPORTED, UNSUPPORTED) (wire: supportStatus)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_date" /></td>
@@ -495,12 +575,15 @@ org_name,
 owner_name,
 team_name,
 access_type,
+artifact_release_type,
 artifact_type,
 attributes,
 bias,
 built_by,
 can_guest_download,
 created_date,
+deprecated_date,
+deprecation_message,
 description,
 explainability,
 has_signed_version,
@@ -510,13 +593,18 @@ is_read_only,
 labels,
 latest_version_size_in_bytes,
 license_terms,
+lifecycle_state,
 logo,
 policy_labels,
 privacy,
 product_names,
 publisher,
+recalled_date,
+recalled_message,
 safety_and_security,
 short_description,
+support,
+support_status,
 updated_date
 FROM nvidia.catalog.collection_artifacts
 WHERE org_name = '{{ org_name }}' -- required
@@ -545,12 +633,15 @@ org_name,
 owner_name,
 team_name,
 access_type,
+artifact_release_type,
 artifact_type,
 attributes,
 bias,
 built_by,
 can_guest_download,
 created_date,
+deprecated_date,
+deprecation_message,
 description,
 explainability,
 has_signed_version,
@@ -560,13 +651,18 @@ is_read_only,
 labels,
 latest_version_size_in_bytes,
 license_terms,
+lifecycle_state,
 logo,
 policy_labels,
 privacy,
 product_names,
 publisher,
+recalled_date,
+recalled_message,
 safety_and_security,
 short_description,
+support,
+support_status,
 updated_date
 FROM nvidia.catalog.collection_artifacts
 WHERE org_name = '{{ org_name }}' -- required

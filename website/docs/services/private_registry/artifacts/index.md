@@ -9,7 +9,7 @@ keywords:
   - infrastructure_as_code
   - configuration_as_data
   - cloud inventory
-description: Query, deploy and manage nvidia resources using SQL
+description: "Query, deploy and manage the artifacts resource in the nvidia private_registry service using SQL"
 custom_edit_url: null
 image: /img/stackql-nvidia-provider-featured-image.png
 ---
@@ -93,9 +93,14 @@ The following fields are returned by `SELECT` queries:
     <td> (LISTED, EXCLUSIVE, NOT_LISTED) (wire: accessType)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="artifact_release_type" /></td>
+    <td><code>string</code></td>
+    <td>Release type enum for the artifact version in the product lifecycle. (BETA, GA, EA, FEATURE, PRODUCTION, LTSB) (wire: artifactReleaseType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="artifact_type" /></td>
     <td><code>string</code></td>
-    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL) (wire: artifactType)</td>
+    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL, PLUGIN) (wire: artifactType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
@@ -121,6 +126,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_date" /></td>
     <td><code>string</code></td>
     <td>Creation date in ISO-8601 format (pattern: &lt;code&gt;\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d+Z&lt;/code&gt;) (wire: createdDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecated_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: deprecatedDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecation_message" /></td>
+    <td><code>string</code></td>
+    <td>Migration guidance for customers, for example which artifact to use instead (wire: deprecationMessage)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -168,6 +183,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: licenseTerms)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lifecycle_state" /></td>
+    <td><code>string</code></td>
+    <td>Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE. (ACTIVE, DEPRECATED, RECALLED) (wire: lifecycleState)</td>
+</tr>
+<tr>
     <td><CopyableCode code="logo" /></td>
     <td><code>string</code></td>
     <td>URL for the logo image</td>
@@ -193,6 +213,16 @@ The following fields are returned by `SELECT` queries:
     <td>Organization that published this helm chart</td>
 </tr>
 <tr>
+    <td><CopyableCode code="recalled_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: recalledDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="recalled_message" /></td>
+    <td><code>string</code></td>
+    <td>Reason for the recall (wire: recalledMessage)</td>
+</tr>
+<tr>
     <td><CopyableCode code="safety_and_security" /></td>
     <td><code>string</code></td>
     <td>Text for describing the safety and security in the artifact (wire: safetyAndSecurity)</td>
@@ -201,6 +231,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="short_description" /></td>
     <td><code>string</code></td>
     <td>Short description of the helm chart (wire: shortDescription)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="support" /></td>
+    <td><code>array</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="support_status" /></td>
+    <td><code>string</code></td>
+    <td>Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts. (SUPPORTED, UNSUPPORTED) (wire: supportStatus)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_date" /></td>
@@ -262,9 +302,14 @@ The following fields are returned by `SELECT` queries:
     <td> (LISTED, EXCLUSIVE, NOT_LISTED) (wire: accessType)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="artifact_release_type" /></td>
+    <td><code>string</code></td>
+    <td>Release type enum for the artifact version in the product lifecycle. (BETA, GA, EA, FEATURE, PRODUCTION, LTSB) (wire: artifactReleaseType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="artifact_type" /></td>
     <td><code>string</code></td>
-    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL) (wire: artifactType)</td>
+    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL, PLUGIN) (wire: artifactType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
@@ -290,6 +335,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_date" /></td>
     <td><code>string</code></td>
     <td>Creation date in ISO-8601 format (pattern: &lt;code&gt;\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d+Z&lt;/code&gt;) (wire: createdDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecated_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: deprecatedDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecation_message" /></td>
+    <td><code>string</code></td>
+    <td>Migration guidance for customers, for example which artifact to use instead (wire: deprecationMessage)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -337,6 +392,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: licenseTerms)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lifecycle_state" /></td>
+    <td><code>string</code></td>
+    <td>Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE. (ACTIVE, DEPRECATED, RECALLED) (wire: lifecycleState)</td>
+</tr>
+<tr>
     <td><CopyableCode code="logo" /></td>
     <td><code>string</code></td>
     <td>URL for the logo image</td>
@@ -362,6 +422,16 @@ The following fields are returned by `SELECT` queries:
     <td>Organization that published this helm chart</td>
 </tr>
 <tr>
+    <td><CopyableCode code="recalled_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: recalledDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="recalled_message" /></td>
+    <td><code>string</code></td>
+    <td>Reason for the recall (wire: recalledMessage)</td>
+</tr>
+<tr>
     <td><CopyableCode code="safety_and_security" /></td>
     <td><code>string</code></td>
     <td>Text for describing the safety and security in the artifact (wire: safetyAndSecurity)</td>
@@ -370,6 +440,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="short_description" /></td>
     <td><code>string</code></td>
     <td>Short description of the helm chart (wire: shortDescription)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="support" /></td>
+    <td><code>array</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="support_status" /></td>
+    <td><code>string</code></td>
+    <td>Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts. (SUPPORTED, UNSUPPORTED) (wire: supportStatus)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_date" /></td>
@@ -431,9 +511,14 @@ The following fields are returned by `SELECT` queries:
     <td> (LISTED, EXCLUSIVE, NOT_LISTED) (wire: accessType)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="artifact_release_type" /></td>
+    <td><code>string</code></td>
+    <td>Release type enum for the artifact version in the product lifecycle. (BETA, GA, EA, FEATURE, PRODUCTION, LTSB) (wire: artifactReleaseType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="artifact_type" /></td>
     <td><code>string</code></td>
-    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL) (wire: artifactType)</td>
+    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL, PLUGIN) (wire: artifactType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
@@ -459,6 +544,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_date" /></td>
     <td><code>string</code></td>
     <td>Creation date in ISO-8601 format (pattern: &lt;code&gt;\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d+Z&lt;/code&gt;) (wire: createdDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecated_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: deprecatedDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecation_message" /></td>
+    <td><code>string</code></td>
+    <td>Migration guidance for customers, for example which artifact to use instead (wire: deprecationMessage)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -506,6 +601,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: licenseTerms)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lifecycle_state" /></td>
+    <td><code>string</code></td>
+    <td>Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE. (ACTIVE, DEPRECATED, RECALLED) (wire: lifecycleState)</td>
+</tr>
+<tr>
     <td><CopyableCode code="logo" /></td>
     <td><code>string</code></td>
     <td>URL for the logo image</td>
@@ -531,6 +631,16 @@ The following fields are returned by `SELECT` queries:
     <td>Organization that published this helm chart</td>
 </tr>
 <tr>
+    <td><CopyableCode code="recalled_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: recalledDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="recalled_message" /></td>
+    <td><code>string</code></td>
+    <td>Reason for the recall (wire: recalledMessage)</td>
+</tr>
+<tr>
     <td><CopyableCode code="safety_and_security" /></td>
     <td><code>string</code></td>
     <td>Text for describing the safety and security in the artifact (wire: safetyAndSecurity)</td>
@@ -539,6 +649,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="short_description" /></td>
     <td><code>string</code></td>
     <td>Short description of the helm chart (wire: shortDescription)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="support" /></td>
+    <td><code>array</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="support_status" /></td>
+    <td><code>string</code></td>
+    <td>Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts. (SUPPORTED, UNSUPPORTED) (wire: supportStatus)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_date" /></td>
@@ -600,9 +720,14 @@ The following fields are returned by `SELECT` queries:
     <td> (LISTED, EXCLUSIVE, NOT_LISTED) (wire: accessType)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="artifact_release_type" /></td>
+    <td><code>string</code></td>
+    <td>Release type enum for the artifact version in the product lifecycle. (BETA, GA, EA, FEATURE, PRODUCTION, LTSB) (wire: artifactReleaseType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="artifact_type" /></td>
     <td><code>string</code></td>
-    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL) (wire: artifactType)</td>
+    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL, PLUGIN) (wire: artifactType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
@@ -628,6 +753,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="created_date" /></td>
     <td><code>string</code></td>
     <td>Creation date in ISO-8601 format (pattern: &lt;code&gt;\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d+Z&lt;/code&gt;) (wire: createdDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecated_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: deprecatedDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="deprecation_message" /></td>
+    <td><code>string</code></td>
+    <td>Migration guidance for customers, for example which artifact to use instead (wire: deprecationMessage)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -675,6 +810,11 @@ The following fields are returned by `SELECT` queries:
     <td> (wire: licenseTerms)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="lifecycle_state" /></td>
+    <td><code>string</code></td>
+    <td>Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE. (ACTIVE, DEPRECATED, RECALLED) (wire: lifecycleState)</td>
+</tr>
+<tr>
     <td><CopyableCode code="logo" /></td>
     <td><code>string</code></td>
     <td>URL for the logo image</td>
@@ -700,6 +840,16 @@ The following fields are returned by `SELECT` queries:
     <td>Organization that published this helm chart</td>
 </tr>
 <tr>
+    <td><CopyableCode code="recalled_date" /></td>
+    <td><code>string</code></td>
+    <td>UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ (pattern: &lt;code&gt;^\d&#123;4&#125;-&#91;01&#93;\d-&#91;0-3&#93;\dT&#91;0-2&#93;\d:&#91;0-5&#93;\d:&#91;0-5&#93;\d\.\d&#123;3&#125;Z$&lt;/code&gt;) (wire: recalledDate)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="recalled_message" /></td>
+    <td><code>string</code></td>
+    <td>Reason for the recall (wire: recalledMessage)</td>
+</tr>
+<tr>
     <td><CopyableCode code="safety_and_security" /></td>
     <td><code>string</code></td>
     <td>Text for describing the safety and security in the artifact (wire: safetyAndSecurity)</td>
@@ -708,6 +858,16 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="short_description" /></td>
     <td><code>string</code></td>
     <td>Short description of the helm chart (wire: shortDescription)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="support" /></td>
+    <td><code>array</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="support_status" /></td>
+    <td><code>string</code></td>
+    <td>Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts. (SUPPORTED, UNSUPPORTED) (wire: supportStatus)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_date" /></td>
@@ -738,7 +898,7 @@ The following methods are available for this resource:
     <td><a href="#get_by_team"><CopyableCode code="get_by_team" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-team_name"><code>team_name</code></a>, <a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a></td>
-    <td><a href="#parameter-resolve_labels"><code>resolve_labels</code></a>, <a href="#parameter-remove_unresolved_labels"><code>remove_unresolved_labels</code></a></td>
+    <td><a href="#parameter-resolve_labels"><code>resolve_labels</code></a>, <a href="#parameter-remove_unresolved_labels"><code>remove_unresolved_labels</code></a>, <a href="#parameter-include_lifecycle_labels"><code>include_lifecycle_labels</code></a></td>
     <td>Get artifact details in team</td>
 </tr>
 <tr>
@@ -752,7 +912,7 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a></td>
-    <td><a href="#parameter-resolve_labels"><code>resolve_labels</code></a>, <a href="#parameter-remove_unresolved_labels"><code>remove_unresolved_labels</code></a></td>
+    <td><a href="#parameter-resolve_labels"><code>resolve_labels</code></a>, <a href="#parameter-remove_unresolved_labels"><code>remove_unresolved_labels</code></a>, <a href="#parameter-include_lifecycle_labels"><code>include_lifecycle_labels</code></a></td>
     <td>Get artifact details in org</td>
 </tr>
 <tr>
@@ -819,11 +979,25 @@ The following methods are available for this resource:
     <td>Delete artifact in org</td>
 </tr>
 <tr>
+    <td><a href="#set_artifact_release_type_by_team"><CopyableCode code="set_artifact_release_type_by_team" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-team_name"><code>team_name</code></a>, <a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a>, <a href="#parameter-artifactReleaseType"><code>artifactReleaseType</code></a></td>
+    <td></td>
+    <td>Sets the release type of a model, resource, helm chart, or collection, separate from the release type of each version, and its artifact_release_type label. An empty string clears both. Collections require the publishCollection scope; other artifacts require publishArtifact.</td>
+</tr>
+<tr>
     <td><a href="#sync_release_type_labels_by_team"><CopyableCode code="sync_release_type_labels_by_team" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-team_name"><code>team_name</code></a>, <a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a></td>
     <td></td>
     <td>Sync release type labels for all collections containing this artifact. Internal API for service-to-service communication.</td>
+</tr>
+<tr>
+    <td><a href="#update_lifecycle_by_team"><CopyableCode code="update_lifecycle_by_team" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-team_name"><code>team_name</code></a>, <a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a></td>
+    <td></td>
+    <td>Partially updates the lifecycle state, dates, and messages of a model, resource, helm chart, or collection. An omitted field is left unchanged and an empty string clears it. Setting DEPRECATED sets deprecatedDate to now unless the request sends it, and clears a recalledDate in the past. Setting RECALLED sets recalledDate to now unless the request sends it, and clears a deprecatedDate after the recalledDate. Setting ACTIVE clears a deprecatedDate and recalledDate in the past and keeps ones in the future. Returns 400 when no field is set or deprecatedDate is after recalledDate. Collections require the publishCollection scope; other artifacts require publishArtifact.</td>
 </tr>
 <tr>
     <td><a href="#set_release_type_by_team"><CopyableCode code="set_release_type_by_team" /></a></td>
@@ -833,11 +1007,25 @@ The following methods are available for this resource:
     <td>Updates the release type (for example GA, EA, beta) of an artifact version within the specified organization and optional team.</td>
 </tr>
 <tr>
+    <td><a href="#update_support_by_team"><CopyableCode code="update_support_by_team" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-team_name"><code>team_name</code></a>, <a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a></td>
+    <td></td>
+    <td>Partially updates the support fields of a model, resource, helm chart, or collection. An omitted key is left unchanged and an empty value removes the key. Every item needs a value, keys must be unique, and the stored support fields can have at most 50 keys. endOfSupportDate, endOfLifeDate, and endOfAvailabilityDate must be UTC dates in the form yyyy-MM-ddTHH:mm:ss.SSSZ, and endOfSupportDate requires an artifactReleaseType of FEATURE, PRODUCTION, or LTSB. Collections require the publishCollection scope; other artifacts require publishArtifact.</td>
+</tr>
+<tr>
     <td><a href="#set_terms_of_service_by_team"><CopyableCode code="set_terms_of_service_by_team" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-team_name"><code>team_name</code></a>, <a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a></td>
     <td></td>
     <td>Update artifact terms of service</td>
+</tr>
+<tr>
+    <td><a href="#set_artifact_release_type"><CopyableCode code="set_artifact_release_type" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a>, <a href="#parameter-artifactReleaseType"><code>artifactReleaseType</code></a></td>
+    <td></td>
+    <td>Sets the release type of a model, resource, helm chart, or collection, separate from the release type of each version, and its artifact_release_type label. An empty string clears both. Collections require the publishCollection scope; other artifacts require publishArtifact.</td>
 </tr>
 <tr>
     <td><a href="#sync_release_type_labels"><CopyableCode code="sync_release_type_labels" /></a></td>
@@ -847,11 +1035,25 @@ The following methods are available for this resource:
     <td>Sync release type labels for all collections containing this artifact. Internal API for service-to-service communication.</td>
 </tr>
 <tr>
+    <td><a href="#update_lifecycle"><CopyableCode code="update_lifecycle" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a></td>
+    <td></td>
+    <td>Partially updates the lifecycle state, dates, and messages of a model, resource, helm chart, or collection. An omitted field is left unchanged and an empty string clears it. Setting DEPRECATED sets deprecatedDate to now unless the request sends it, and clears a recalledDate in the past. Setting RECALLED sets recalledDate to now unless the request sends it, and clears a deprecatedDate after the recalledDate. Setting ACTIVE clears a deprecatedDate and recalledDate in the past and keeps ones in the future. Returns 400 when no field is set or deprecatedDate is after recalledDate. Collections require the publishCollection scope; other artifacts require publishArtifact.</td>
+</tr>
+<tr>
     <td><a href="#set_release_type"><CopyableCode code="set_release_type" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td></td>
     <td>Updates the release type (for example GA, EA, beta) of an artifact version within the specified organization and optional team.</td>
+</tr>
+<tr>
+    <td><a href="#update_support"><CopyableCode code="update_support" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a></td>
+    <td></td>
+    <td>Partially updates the support fields of a model, resource, helm chart, or collection. An omitted key is left unchanged and an empty value removes the key. Every item needs a value, keys must be unique, and the stored support fields can have at most 50 keys. endOfSupportDate, endOfLifeDate, and endOfAvailabilityDate must be UTC dates in the form yyyy-MM-ddTHH:mm:ss.SSSZ, and endOfSupportDate requires an artifactReleaseType of FEATURE, PRODUCTION, or LTSB. Collections require the publishCollection scope; other artifacts require publishArtifact.</td>
 </tr>
 <tr>
     <td><a href="#set_terms_of_service"><CopyableCode code="set_terms_of_service" /></a></td>
@@ -929,6 +1131,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string (UTF-8)</code></td>
     <td>Contact email</td>
 </tr>
+<tr id="parameter-include_lifecycle_labels">
+    <td><CopyableCode code="include_lifecycle_labels" /></td>
+    <td><code>boolean</code></td>
+    <td>Include the lifecycle state label in labels</td>
+</tr>
 <tr id="parameter-nspect_id">
     <td><CopyableCode code="nspect_id" /></td>
     <td><code>string (UTF-8)</code></td>
@@ -982,12 +1189,15 @@ org_name,
 owner_name,
 team_name,
 access_type,
+artifact_release_type,
 artifact_type,
 attributes,
 bias,
 built_by,
 can_guest_download,
 created_date,
+deprecated_date,
+deprecation_message,
 description,
 explainability,
 has_signed_version,
@@ -997,13 +1207,18 @@ is_read_only,
 labels,
 latest_version_size_in_bytes,
 license_terms,
+lifecycle_state,
 logo,
 policy_labels,
 privacy,
 product_names,
 publisher,
+recalled_date,
+recalled_message,
 safety_and_security,
 short_description,
+support,
+support_status,
 updated_date
 FROM nvidia.private_registry.artifacts
 WHERE team_name = '{{ team_name }}' -- required
@@ -1011,6 +1226,7 @@ AND artifact_type = '{{ artifact_type }}' -- required
 AND artifact_name = '{{ artifact_name }}' -- required
 AND resolve_labels = '{{ resolve_labels }}'
 AND remove_unresolved_labels = '{{ remove_unresolved_labels }}'
+AND include_lifecycle_labels = '{{ include_lifecycle_labels }}'
 ;
 ```
 </TabItem>
@@ -1028,12 +1244,15 @@ org_name,
 owner_name,
 team_name,
 access_type,
+artifact_release_type,
 artifact_type,
 attributes,
 bias,
 built_by,
 can_guest_download,
 created_date,
+deprecated_date,
+deprecation_message,
 description,
 explainability,
 has_signed_version,
@@ -1043,13 +1262,18 @@ is_read_only,
 labels,
 latest_version_size_in_bytes,
 license_terms,
+lifecycle_state,
 logo,
 policy_labels,
 privacy,
 product_names,
 publisher,
+recalled_date,
+recalled_message,
 safety_and_security,
 short_description,
+support,
+support_status,
 updated_date
 FROM nvidia.private_registry.artifacts
 WHERE team_name = '{{ team_name }}' -- required
@@ -1075,12 +1299,15 @@ org_name,
 owner_name,
 team_name,
 access_type,
+artifact_release_type,
 artifact_type,
 attributes,
 bias,
 built_by,
 can_guest_download,
 created_date,
+deprecated_date,
+deprecation_message,
 description,
 explainability,
 has_signed_version,
@@ -1090,19 +1317,25 @@ is_read_only,
 labels,
 latest_version_size_in_bytes,
 license_terms,
+lifecycle_state,
 logo,
 policy_labels,
 privacy,
 product_names,
 publisher,
+recalled_date,
+recalled_message,
 safety_and_security,
 short_description,
+support,
+support_status,
 updated_date
 FROM nvidia.private_registry.artifacts
 WHERE artifact_type = '{{ artifact_type }}' -- required
 AND artifact_name = '{{ artifact_name }}' -- required
 AND resolve_labels = '{{ resolve_labels }}'
 AND remove_unresolved_labels = '{{ remove_unresolved_labels }}'
+AND include_lifecycle_labels = '{{ include_lifecycle_labels }}'
 ;
 ```
 </TabItem>
@@ -1120,12 +1353,15 @@ org_name,
 owner_name,
 team_name,
 access_type,
+artifact_release_type,
 artifact_type,
 attributes,
 bias,
 built_by,
 can_guest_download,
 created_date,
+deprecated_date,
+deprecation_message,
 description,
 explainability,
 has_signed_version,
@@ -1135,13 +1371,18 @@ is_read_only,
 labels,
 latest_version_size_in_bytes,
 license_terms,
+lifecycle_state,
 logo,
 policy_labels,
 privacy,
 product_names,
 publisher,
+recalled_date,
+recalled_message,
 safety_and_security,
 short_description,
+support,
+support_status,
 updated_date
 FROM nvidia.private_registry.artifacts
 WHERE artifact_type = '{{ artifact_type }}' -- required
@@ -1537,13 +1778,19 @@ AND artifact_name = '{{ artifact_name }}' --required
 EXEC variables use wire (API) names.
 
 <Tabs
-    defaultValue="sync_release_type_labels_by_team"
+    defaultValue="set_artifact_release_type_by_team"
     values={[
+        { label: 'set_artifact_release_type_by_team', value: 'set_artifact_release_type_by_team' },
         { label: 'sync_release_type_labels_by_team', value: 'sync_release_type_labels_by_team' },
+        { label: 'update_lifecycle_by_team', value: 'update_lifecycle_by_team' },
         { label: 'set_release_type_by_team', value: 'set_release_type_by_team' },
+        { label: 'update_support_by_team', value: 'update_support_by_team' },
         { label: 'set_terms_of_service_by_team', value: 'set_terms_of_service_by_team' },
+        { label: 'set_artifact_release_type', value: 'set_artifact_release_type' },
         { label: 'sync_release_type_labels', value: 'sync_release_type_labels' },
+        { label: 'update_lifecycle', value: 'update_lifecycle' },
         { label: 'set_release_type', value: 'set_release_type' },
+        { label: 'update_support', value: 'update_support' },
         { label: 'set_terms_of_service', value: 'set_terms_of_service' },
         { label: 'malware_scan_by_team', value: 'malware_scan_by_team' },
         { label: 'purge_by_team', value: 'purge_by_team' },
@@ -1551,6 +1798,22 @@ EXEC variables use wire (API) names.
         { label: 'purge', value: 'purge' }
     ]}
 >
+<TabItem value="set_artifact_release_type_by_team">
+
+Sets the release type of a model, resource, helm chart, or collection, separate from the release type of each version, and its artifact_release_type label. An empty string clears both. Collections require the publishCollection scope; other artifacts require publishArtifact.
+
+```sql
+EXEC nvidia.private_registry.artifacts.set_artifact_release_type_by_team 
+@team_name='{{ team_name }}' --required, 
+@artifact_type='{{ artifact_type }}' --required, 
+@artifact_name='{{ artifact_name }}' --required 
+@@json=
+'{
+"artifactReleaseType": "{{ artifactReleaseType }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="sync_release_type_labels_by_team">
 
 Sync release type labels for all collections containing this artifact. Internal API for service-to-service communication.
@@ -1560,6 +1823,26 @@ EXEC nvidia.private_registry.artifacts.sync_release_type_labels_by_team
 @team_name='{{ team_name }}' --required, 
 @artifact_type='{{ artifact_type }}' --required, 
 @artifact_name='{{ artifact_name }}' --required
+;
+```
+</TabItem>
+<TabItem value="update_lifecycle_by_team">
+
+Partially updates the lifecycle state, dates, and messages of a model, resource, helm chart, or collection. An omitted field is left unchanged and an empty string clears it. Setting DEPRECATED sets deprecatedDate to now unless the request sends it, and clears a recalledDate in the past. Setting RECALLED sets recalledDate to now unless the request sends it, and clears a deprecatedDate after the recalledDate. Setting ACTIVE clears a deprecatedDate and recalledDate in the past and keeps ones in the future. Returns 400 when no field is set or deprecatedDate is after recalledDate. Collections require the publishCollection scope; other artifacts require publishArtifact.
+
+```sql
+EXEC nvidia.private_registry.artifacts.update_lifecycle_by_team 
+@team_name='{{ team_name }}' --required, 
+@artifact_type='{{ artifact_type }}' --required, 
+@artifact_name='{{ artifact_name }}' --required 
+@@json=
+'{
+"deprecatedDate": "{{ deprecatedDate }}", 
+"deprecationMessage": "{{ deprecationMessage }}", 
+"lifecycleState": "{{ lifecycleState }}", 
+"recalledDate": "{{ recalledDate }}", 
+"recalledMessage": "{{ recalledMessage }}"
+}'
 ;
 ```
 </TabItem>
@@ -1576,6 +1859,22 @@ EXEC nvidia.private_registry.artifacts.set_release_type_by_team
 '{
 "releaseType": "{{ releaseType }}", 
 "version": "{{ version }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="update_support_by_team">
+
+Partially updates the support fields of a model, resource, helm chart, or collection. An omitted key is left unchanged and an empty value removes the key. Every item needs a value, keys must be unique, and the stored support fields can have at most 50 keys. endOfSupportDate, endOfLifeDate, and endOfAvailabilityDate must be UTC dates in the form yyyy-MM-ddTHH:mm:ss.SSSZ, and endOfSupportDate requires an artifactReleaseType of FEATURE, PRODUCTION, or LTSB. Collections require the publishCollection scope; other artifacts require publishArtifact.
+
+```sql
+EXEC nvidia.private_registry.artifacts.update_support_by_team 
+@team_name='{{ team_name }}' --required, 
+@artifact_type='{{ artifact_type }}' --required, 
+@artifact_name='{{ artifact_name }}' --required 
+@@json=
+'{
+"support": "{{ support }}"
 }'
 ;
 ```
@@ -1601,6 +1900,21 @@ EXEC nvidia.private_registry.artifacts.set_terms_of_service_by_team
 ;
 ```
 </TabItem>
+<TabItem value="set_artifact_release_type">
+
+Sets the release type of a model, resource, helm chart, or collection, separate from the release type of each version, and its artifact_release_type label. An empty string clears both. Collections require the publishCollection scope; other artifacts require publishArtifact.
+
+```sql
+EXEC nvidia.private_registry.artifacts.set_artifact_release_type 
+@artifact_type='{{ artifact_type }}' --required, 
+@artifact_name='{{ artifact_name }}' --required 
+@@json=
+'{
+"artifactReleaseType": "{{ artifactReleaseType }}"
+}'
+;
+```
+</TabItem>
 <TabItem value="sync_release_type_labels">
 
 Sync release type labels for all collections containing this artifact. Internal API for service-to-service communication.
@@ -1609,6 +1923,25 @@ Sync release type labels for all collections containing this artifact. Internal 
 EXEC nvidia.private_registry.artifacts.sync_release_type_labels 
 @artifact_type='{{ artifact_type }}' --required, 
 @artifact_name='{{ artifact_name }}' --required
+;
+```
+</TabItem>
+<TabItem value="update_lifecycle">
+
+Partially updates the lifecycle state, dates, and messages of a model, resource, helm chart, or collection. An omitted field is left unchanged and an empty string clears it. Setting DEPRECATED sets deprecatedDate to now unless the request sends it, and clears a recalledDate in the past. Setting RECALLED sets recalledDate to now unless the request sends it, and clears a deprecatedDate after the recalledDate. Setting ACTIVE clears a deprecatedDate and recalledDate in the past and keeps ones in the future. Returns 400 when no field is set or deprecatedDate is after recalledDate. Collections require the publishCollection scope; other artifacts require publishArtifact.
+
+```sql
+EXEC nvidia.private_registry.artifacts.update_lifecycle 
+@artifact_type='{{ artifact_type }}' --required, 
+@artifact_name='{{ artifact_name }}' --required 
+@@json=
+'{
+"deprecatedDate": "{{ deprecatedDate }}", 
+"deprecationMessage": "{{ deprecationMessage }}", 
+"lifecycleState": "{{ lifecycleState }}", 
+"recalledDate": "{{ recalledDate }}", 
+"recalledMessage": "{{ recalledMessage }}"
+}'
 ;
 ```
 </TabItem>
@@ -1624,6 +1957,21 @@ EXEC nvidia.private_registry.artifacts.set_release_type
 '{
 "releaseType": "{{ releaseType }}", 
 "version": "{{ version }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="update_support">
+
+Partially updates the support fields of a model, resource, helm chart, or collection. An omitted key is left unchanged and an empty value removes the key. Every item needs a value, keys must be unique, and the stored support fields can have at most 50 keys. endOfSupportDate, endOfLifeDate, and endOfAvailabilityDate must be UTC dates in the form yyyy-MM-ddTHH:mm:ss.SSSZ, and endOfSupportDate requires an artifactReleaseType of FEATURE, PRODUCTION, or LTSB. Collections require the publishCollection scope; other artifacts require publishArtifact.
+
+```sql
+EXEC nvidia.private_registry.artifacts.update_support 
+@artifact_type='{{ artifact_type }}' --required, 
+@artifact_name='{{ artifact_name }}' --required 
+@@json=
+'{
+"support": "{{ support }}"
 }'
 ;
 ```

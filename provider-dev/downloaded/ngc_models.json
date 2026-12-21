@@ -134,6 +134,18 @@
             ],
             "type": "string"
           },
+          "artifactReleaseType": {
+            "description": "Release type enum for the artifact version in the product lifecycle.",
+            "enum": [
+              "BETA",
+              "GA",
+              "EA",
+              "FEATURE",
+              "PRODUCTION",
+              "LTSB"
+            ],
+            "type": "string"
+          },
           "artifactType": {
             "description": "Artifact type",
             "enum": [
@@ -147,7 +159,8 @@
               "PLAYBOOK",
               "AGENT",
               "API",
-              "SKILL"
+              "SKILL",
+              "PLUGIN"
             ],
             "type": "string"
           },
@@ -172,6 +185,16 @@
           "createdDate": {
             "description": "Creation date in ISO-8601 format",
             "pattern": "\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d+Z",
+            "type": "string"
+          },
+          "deprecatedDate": {
+            "description": "UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ",
+            "pattern": "^\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d{3}Z$",
+            "type": "string"
+          },
+          "deprecationMessage": {
+            "description": "Migration guidance for customers, for example which artifact to use instead",
+            "maxLength": 2000,
             "type": "string"
           },
           "description": {
@@ -228,6 +251,15 @@
             },
             "type": "array"
           },
+          "lifecycleState": {
+            "description": "Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE.",
+            "enum": [
+              "ACTIVE",
+              "DEPRECATED",
+              "RECALLED"
+            ],
+            "type": "string"
+          },
           "logo": {
             "description": "URL for the logo image",
             "type": "string"
@@ -265,12 +297,36 @@
             "description": "Organization that published this helm chart",
             "type": "string"
           },
+          "recalledDate": {
+            "description": "UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ",
+            "pattern": "^\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d{3}Z$",
+            "type": "string"
+          },
+          "recalledMessage": {
+            "description": "Reason for the recall",
+            "maxLength": 2000,
+            "type": "string"
+          },
           "safetyAndSecurity": {
             "description": "Text for describing the safety and security in the artifact",
             "type": "string"
           },
           "shortDescription": {
             "description": "Short description of the helm chart",
+            "type": "string"
+          },
+          "support": {
+            "items": {
+              "$ref": "#/components/schemas/SupportAttribute"
+            },
+            "type": "array"
+          },
+          "supportStatus": {
+            "description": "Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts.",
+            "enum": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
             "type": "string"
           },
           "teamName": {
@@ -605,7 +661,8 @@
               "PLAYBOOK",
               "AGENT",
               "API",
-              "SKILL"
+              "SKILL",
+              "PLUGIN"
             ],
             "type": "string"
           },
@@ -1035,7 +1092,8 @@
               "PLAYBOOK",
               "AGENT",
               "API",
-              "SKILL"
+              "SKILL",
+              "PLUGIN"
             ],
             "type": "string"
           },
@@ -1287,6 +1345,18 @@
             ],
             "type": "string"
           },
+          "artifactReleaseType": {
+            "description": "Release type enum for the artifact version in the product lifecycle.",
+            "enum": [
+              "BETA",
+              "GA",
+              "EA",
+              "FEATURE",
+              "PRODUCTION",
+              "LTSB"
+            ],
+            "type": "string"
+          },
           "attributes": {
             "items": {
               "$ref": "#/components/schemas/ArtifactAttribute"
@@ -1335,6 +1405,16 @@
             "pattern": "\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d+Z",
             "type": "string"
           },
+          "deprecatedDate": {
+            "description": "UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ",
+            "pattern": "^\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d{3}Z$",
+            "type": "string"
+          },
+          "deprecationMessage": {
+            "description": "Migration guidance for customers, for example which artifact to use instead",
+            "maxLength": 2000,
+            "type": "string"
+          },
           "description": {
             "description": "Description of the collection",
             "type": "string"
@@ -1357,6 +1437,15 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "lifecycleState": {
+            "description": "Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE.",
+            "enum": [
+              "ACTIVE",
+              "DEPRECATED",
+              "RECALLED"
+            ],
+            "type": "string"
           },
           "logo": {
             "description": "URL for the logo image",
@@ -1391,6 +1480,16 @@
             "description": "Organization that published this collection",
             "type": "string"
           },
+          "recalledDate": {
+            "description": "UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ",
+            "pattern": "^\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d{3}Z$",
+            "type": "string"
+          },
+          "recalledMessage": {
+            "description": "Reason for the recall",
+            "maxLength": 2000,
+            "type": "string"
+          },
           "shortDescription": {
             "description": "Short description of the collection",
             "type": "string"
@@ -1399,6 +1498,20 @@
             "description": "Total count of collection items",
             "format": "int64",
             "type": "integer"
+          },
+          "support": {
+            "items": {
+              "$ref": "#/components/schemas/SupportAttribute"
+            },
+            "type": "array"
+          },
+          "supportStatus": {
+            "description": "Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts.",
+            "enum": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
+            "type": "string"
           },
           "teamName": {
             "description": "Name of the team that the collection belongs to",
@@ -1825,7 +1938,8 @@
               "PLAYBOOK",
               "AGENT",
               "API",
-              "SKILL"
+              "SKILL",
+              "PLUGIN"
             ],
             "type": "string"
           },
@@ -2726,6 +2840,18 @@
             "description": "Application of the model",
             "type": "string"
           },
+          "artifactReleaseType": {
+            "description": "Release type enum for the artifact version in the product lifecycle.",
+            "enum": [
+              "BETA",
+              "GA",
+              "EA",
+              "FEATURE",
+              "PRODUCTION",
+              "LTSB"
+            ],
+            "type": "string"
+          },
           "bias": {
             "description": "Text describing bias in the model",
             "type": "string"
@@ -2741,6 +2867,16 @@
           "createdDate": {
             "description": "Creation date in ISO-8601 format",
             "pattern": "\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d+Z",
+            "type": "string"
+          },
+          "deprecatedDate": {
+            "description": "UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ",
+            "pattern": "^\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d{3}Z$",
+            "type": "string"
+          },
+          "deprecationMessage": {
+            "description": "Migration guidance for customers, for example which artifact to use instead",
+            "maxLength": 2000,
             "type": "string"
           },
           "description": {
@@ -2818,6 +2954,15 @@
             },
             "type": "array"
           },
+          "lifecycleState": {
+            "description": "Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE.",
+            "enum": [
+              "ACTIVE",
+              "DEPRECATED",
+              "RECALLED"
+            ],
+            "type": "string"
+          },
           "logo": {
             "description": "URL for the logo image",
             "type": "string"
@@ -2866,12 +3011,36 @@
             "description": "organization that published the repository",
             "type": "string"
           },
+          "recalledDate": {
+            "description": "UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ",
+            "pattern": "^\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d{3}Z$",
+            "type": "string"
+          },
+          "recalledMessage": {
+            "description": "Reason for the recall",
+            "maxLength": 2000,
+            "type": "string"
+          },
           "safetyAndSecurity": {
             "description": "Text for describing the safety and security in the model",
             "type": "string"
           },
           "shortDescription": {
             "description": "Short description of the model",
+            "type": "string"
+          },
+          "support": {
+            "items": {
+              "$ref": "#/components/schemas/SupportAttribute"
+            },
+            "type": "array"
+          },
+          "supportStatus": {
+            "description": "Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts.",
+            "enum": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
             "type": "string"
           },
           "teamName": {
@@ -3980,6 +4149,18 @@
             ],
             "type": "string"
           },
+          "artifactReleaseType": {
+            "description": "Release type enum for the artifact version in the product lifecycle.",
+            "enum": [
+              "BETA",
+              "GA",
+              "EA",
+              "FEATURE",
+              "PRODUCTION",
+              "LTSB"
+            ],
+            "type": "string"
+          },
           "builtBy": {
             "description": "Organization that built the recipe",
             "type": "string"
@@ -3991,6 +4172,16 @@
           "createdDate": {
             "description": "Creation date in ISO-8601 format",
             "pattern": "\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d+Z",
+            "type": "string"
+          },
+          "deprecatedDate": {
+            "description": "UTC date when the artifact is or was deprecated, in the form yyyy-MM-ddTHH:mm:ss.SSSZ",
+            "pattern": "^\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d{3}Z$",
+            "type": "string"
+          },
+          "deprecationMessage": {
+            "description": "Migration guidance for customers, for example which artifact to use instead",
+            "maxLength": 2000,
             "type": "string"
           },
           "description": {
@@ -4043,6 +4234,15 @@
               "$ref": "#/components/schemas/LicenseMetadata"
             },
             "type": "array"
+          },
+          "lifecycleState": {
+            "description": "Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE.",
+            "enum": [
+              "ACTIVE",
+              "DEPRECATED",
+              "RECALLED"
+            ],
+            "type": "string"
           },
           "logo": {
             "description": "URL for the logo image",
@@ -4099,6 +4299,16 @@
             "description": "Text with a guide to getting started",
             "type": "string"
           },
+          "recalledDate": {
+            "description": "UTC date when the artifact is or was recalled, in the form yyyy-MM-ddTHH:mm:ss.SSSZ",
+            "pattern": "^\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d{3}Z$",
+            "type": "string"
+          },
+          "recalledMessage": {
+            "description": "Reason for the recall",
+            "maxLength": 2000,
+            "type": "string"
+          },
           "relatedModels": {
             "items": {
               "$ref": "#/components/schemas/Model"
@@ -4111,6 +4321,20 @@
           },
           "shortDescription": {
             "description": "Short description of the recipe",
+            "type": "string"
+          },
+          "support": {
+            "items": {
+              "$ref": "#/components/schemas/SupportAttribute"
+            },
+            "type": "array"
+          },
+          "supportStatus": {
+            "description": "Support status of an enterprise artifact, computed from its artifact release type and end of support date. Not returned for other artifacts.",
+            "enum": [
+              "SUPPORTED",
+              "UNSUPPORTED"
+            ],
             "type": "string"
           },
           "teamName": {
@@ -4912,6 +5136,38 @@
         },
         "type": "object"
       },
+      "SupportAttribute": {
+        "description": "Support field as a key-value pair, for example supportType, endOfSupportDate, or supportUrl",
+        "properties": {
+          "key": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "value": {
+            "maxLength": 2000,
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "type": "object"
+      },
+      "UpdateArtifactReleaseTypeRequest": {
+        "description": "Request to update the release type of a top-level artifact. The version-level release type is unchanged.",
+        "properties": {
+          "artifactReleaseType": {
+            "description": "Artifact release type: EA, BETA, GA, FEATURE, PRODUCTION, or LTSB. An empty string clears it.",
+            "pattern": "^(|EA|BETA|GA|FEATURE|PRODUCTION|LTSB)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artifactReleaseType"
+        ],
+        "type": "object"
+      },
       "UpdateArtifactVersionConfigs": {
         "description": "Request to publish an artifact",
         "properties": {
@@ -4924,6 +5180,41 @@
               "type": "string"
             },
             "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "UpdateLifecycleRequest": {
+        "description": "Partial update of the lifecycle state of a model, resource, helm chart, or collection. Every field is optional, but at least one is required. An omitted field is left unchanged and an empty string clears a date or message. lifecycleState cannot be cleared; set it to ACTIVE instead. Dates are UTC in the form yyyy-MM-ddTHH:mm:ss.SSSZ, for example 2027-01-01T00:00:00.000Z.",
+        "properties": {
+          "deprecatedDate": {
+            "description": "UTC date when the artifact is or was deprecated. An empty string clears it.",
+            "pattern": "^(|\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d{3}Z)$",
+            "type": "string"
+          },
+          "deprecationMessage": {
+            "description": "Migration guidance shown to customers, for example which artifact to use instead. An empty string clears it.",
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "lifecycleState": {
+            "description": "Lifecycle state of an artifact in the NGC Catalog. An artifact with no lifecycle state is treated as ACTIVE.",
+            "enum": [
+              "ACTIVE",
+              "DEPRECATED",
+              "RECALLED"
+            ],
+            "type": "string"
+          },
+          "recalledDate": {
+            "description": "UTC date when the artifact is or was recalled. An empty string clears it.",
+            "pattern": "^(|\\d{4}-[01]\\d-[0-3]\\dT[0-2]\\d:[0-5]\\d:[0-5]\\d\\.\\d{3}Z)$",
+            "type": "string"
+          },
+          "recalledMessage": {
+            "description": "Reason for the recall shown to customers. An empty string clears it.",
+            "maxLength": 2000,
+            "type": "string"
           }
         },
         "type": "object"
@@ -4951,6 +5242,20 @@
         "required": [
           "version"
         ],
+        "type": "object"
+      },
+      "UpdateSupportRequest": {
+        "description": "Partial update of the support information of a model, resource, helm chart, or collection. Keys are merged into the stored support fields: an omitted key is left unchanged and an empty value removes the key.",
+        "properties": {
+          "support": {
+            "items": {
+              "$ref": "#/components/schemas/SupportAttribute",
+              "maxItems": 50
+            },
+            "maxItems": 50,
+            "type": "array"
+          }
+        },
         "type": "object"
       },
       "WorkflowStatusResponse": {
@@ -5639,7 +5944,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -6011,7 +6317,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -6479,6 +6786,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -6596,7 +6912,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -6808,6 +7125,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -6937,7 +7263,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -12343,6 +12670,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -12907,6 +13243,15 @@
             "description": "Remove unresolved labels",
             "in": "query",
             "name": "remove-unresolved-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -14004,6 +14349,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -14394,7 +14748,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -14561,7 +14916,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -14720,7 +15076,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -14875,7 +15232,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -15022,7 +15380,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -16040,7 +16399,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -16183,7 +16543,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -17286,6 +17647,15 @@
             "description": "Remove unresolved labels",
             "in": "query",
             "name": "remove-unresolved-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -18652,6 +19022,15 @@
             "description": "Remove unresolved labels",
             "in": "query",
             "name": "remove-unresolved-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -20262,6 +20641,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -21690,6 +22078,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -22116,7 +22513,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -22295,7 +22693,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -22466,7 +22865,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -22633,7 +23033,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -22792,7 +23193,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -23905,7 +24307,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -24060,7 +24463,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -25259,6 +25663,15 @@
             "description": "Remove unresolved labels",
             "in": "query",
             "name": "remove-unresolved-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -27037,6 +27450,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -28775,6 +29197,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -29839,7 +30270,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -30014,7 +30446,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -30155,7 +30588,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -30296,7 +30730,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -30329,6 +30764,15 @@
             "description": "Remove unresolved labels",
             "in": "query",
             "name": "remove-unresolved-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -30455,7 +30899,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -30606,7 +31051,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -30717,6 +31163,158 @@
         ]
       }
     },
+    "/v1/org/{org-name}/team/{team-name}/{artifact-type}/{artifact-name}/artifact-release-type": {
+      "put": {
+        "description": "Sets the release type of a model, resource, helm chart, or collection, separate from the release type of each version, and its artifact_release_type label. An empty string clears both. Collections require the publishCollection scope; other artifacts require publishArtifact.",
+        "operationId": "updateArtifactReleaseType_1",
+        "parameters": [
+          {
+            "description": "Organization name",
+            "in": "path",
+            "name": "org-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Team name",
+            "in": "path",
+            "name": "team-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact type",
+            "in": "path",
+            "name": "artifact-type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "helm-charts",
+                "models",
+                "resources",
+                "collections"
+              ],
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact name",
+            "in": "path",
+            "name": "artifact-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateArtifactReleaseTypeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "The artifact or collection does not exist, or the API is disabled"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Internal Error"
+          }
+        },
+        "security": [
+          {
+            "ssa": [
+              "kas",
+              "publishArtifact",
+              "publishCollection"
+            ]
+          }
+        ],
+        "summary": "Update artifact release type",
+        "tags": [
+          "Publish"
+        ],
+        "x-ssa-scopes": [
+          "publishCollection",
+          "publishArtifact",
+          "kas"
+        ]
+      }
+    },
     "/v1/org/{org-name}/team/{team-name}/{artifact-type}/{artifact-name}/catalog/flags": {
       "get": {
         "description": "Get the Catalog Public flags for artifact in team",
@@ -30763,7 +31361,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -30908,7 +31507,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -31129,7 +31729,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -32325,7 +32926,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -32508,7 +33110,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -32651,7 +33254,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -32760,6 +33364,158 @@
         ]
       }
     },
+    "/v1/org/{org-name}/team/{team-name}/{artifact-type}/{artifact-name}/lifecycle": {
+      "patch": {
+        "description": "Partially updates the lifecycle state, dates, and messages of a model, resource, helm chart, or collection. An omitted field is left unchanged and an empty string clears it. Setting DEPRECATED sets deprecatedDate to now unless the request sends it, and clears a recalledDate in the past. Setting RECALLED sets recalledDate to now unless the request sends it, and clears a deprecatedDate after the recalledDate. Setting ACTIVE clears a deprecatedDate and recalledDate in the past and keeps ones in the future. Returns 400 when no field is set or deprecatedDate is after recalledDate. Collections require the publishCollection scope; other artifacts require publishArtifact.",
+        "operationId": "updateArtifactLifecycle_1",
+        "parameters": [
+          {
+            "description": "Organization name",
+            "in": "path",
+            "name": "org-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Team name",
+            "in": "path",
+            "name": "team-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact type",
+            "in": "path",
+            "name": "artifact-type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "helm-charts",
+                "models",
+                "resources",
+                "collections"
+              ],
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact name",
+            "in": "path",
+            "name": "artifact-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLifecycleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "The artifact or collection does not exist, or the API is disabled"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Internal Error"
+          }
+        },
+        "security": [
+          {
+            "ssa": [
+              "kas",
+              "publishArtifact",
+              "publishCollection"
+            ]
+          }
+        ],
+        "summary": "Update artifact lifecycle",
+        "tags": [
+          "Publish"
+        ],
+        "x-ssa-scopes": [
+          "publishCollection",
+          "publishArtifact",
+          "kas"
+        ]
+      }
+    },
     "/v1/org/{org-name}/team/{team-name}/{artifact-type}/{artifact-name}/release-type": {
       "put": {
         "description": "Updates the release type (for example GA, EA, beta) of an artifact version within the specified organization and optional team.",
@@ -32806,7 +33562,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -32963,7 +33720,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -33106,7 +33864,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -33269,7 +34028,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -33412,7 +34172,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -33521,6 +34282,158 @@
         ]
       }
     },
+    "/v1/org/{org-name}/team/{team-name}/{artifact-type}/{artifact-name}/support": {
+      "patch": {
+        "description": "Partially updates the support fields of a model, resource, helm chart, or collection. An omitted key is left unchanged and an empty value removes the key. Every item needs a value, keys must be unique, and the stored support fields can have at most 50 keys. endOfSupportDate, endOfLifeDate, and endOfAvailabilityDate must be UTC dates in the form yyyy-MM-ddTHH:mm:ss.SSSZ, and endOfSupportDate requires an artifactReleaseType of FEATURE, PRODUCTION, or LTSB. Collections require the publishCollection scope; other artifacts require publishArtifact.",
+        "operationId": "updateArtifactSupport_1",
+        "parameters": [
+          {
+            "description": "Organization name",
+            "in": "path",
+            "name": "org-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Team name",
+            "in": "path",
+            "name": "team-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact type",
+            "in": "path",
+            "name": "artifact-type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "helm-charts",
+                "models",
+                "resources",
+                "collections"
+              ],
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact name",
+            "in": "path",
+            "name": "artifact-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSupportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "The artifact or collection does not exist, or the API is disabled"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Internal Error"
+          }
+        },
+        "security": [
+          {
+            "ssa": [
+              "kas",
+              "publishArtifact",
+              "publishCollection"
+            ]
+          }
+        ],
+        "summary": "Update artifact support",
+        "tags": [
+          "Publish"
+        ],
+        "x-ssa-scopes": [
+          "publishCollection",
+          "publishArtifact",
+          "kas"
+        ]
+      }
+    },
     "/v1/org/{org-name}/team/{team-name}/{artifact-type}/{artifact-name}/terms-of-service": {
       "put": {
         "description": "Update artifact terms of service",
@@ -33567,7 +34480,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -33724,7 +34638,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -33883,7 +34798,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -34217,7 +35133,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -34438,7 +35355,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -34594,7 +35512,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -34945,7 +35864,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -35103,7 +36023,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -35260,7 +36181,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -35419,7 +36341,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -35560,7 +36483,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -35723,7 +36647,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -35852,7 +36777,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -35981,7 +36907,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -36014,6 +36941,15 @@
             "description": "Remove unresolved labels",
             "in": "query",
             "name": "remove-unresolved-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -36128,7 +37064,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -36267,7 +37204,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -36378,6 +37316,146 @@
         ]
       }
     },
+    "/v1/org/{org-name}/{artifact-type}/{artifact-name}/artifact-release-type": {
+      "put": {
+        "description": "Sets the release type of a model, resource, helm chart, or collection, separate from the release type of each version, and its artifact_release_type label. An empty string clears both. Collections require the publishCollection scope; other artifacts require publishArtifact.",
+        "operationId": "updateArtifactReleaseType",
+        "parameters": [
+          {
+            "description": "Organization name",
+            "in": "path",
+            "name": "org-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact type",
+            "in": "path",
+            "name": "artifact-type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "helm-charts",
+                "models",
+                "resources",
+                "collections"
+              ],
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact name",
+            "in": "path",
+            "name": "artifact-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateArtifactReleaseTypeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "The artifact or collection does not exist, or the API is disabled"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Internal Error"
+          }
+        },
+        "security": [
+          {
+            "ssa": [
+              "kas",
+              "publishArtifact",
+              "publishCollection"
+            ]
+          }
+        ],
+        "summary": "Update artifact release type",
+        "tags": [
+          "Publish"
+        ],
+        "x-ssa-scopes": [
+          "publishCollection",
+          "publishArtifact",
+          "kas"
+        ]
+      }
+    },
     "/v1/org/{org-name}/{artifact-type}/{artifact-name}/catalog/flags": {
       "get": {
         "description": "Get the Catalog Public flags for artifact in org",
@@ -36412,7 +37490,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -36545,7 +37624,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -36754,7 +37834,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -37681,7 +38762,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -37852,7 +38934,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -37983,7 +39066,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -38092,6 +39176,146 @@
         ]
       }
     },
+    "/v1/org/{org-name}/{artifact-type}/{artifact-name}/lifecycle": {
+      "patch": {
+        "description": "Partially updates the lifecycle state, dates, and messages of a model, resource, helm chart, or collection. An omitted field is left unchanged and an empty string clears it. Setting DEPRECATED sets deprecatedDate to now unless the request sends it, and clears a recalledDate in the past. Setting RECALLED sets recalledDate to now unless the request sends it, and clears a deprecatedDate after the recalledDate. Setting ACTIVE clears a deprecatedDate and recalledDate in the past and keeps ones in the future. Returns 400 when no field is set or deprecatedDate is after recalledDate. Collections require the publishCollection scope; other artifacts require publishArtifact.",
+        "operationId": "updateArtifactLifecycle",
+        "parameters": [
+          {
+            "description": "Organization name",
+            "in": "path",
+            "name": "org-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact type",
+            "in": "path",
+            "name": "artifact-type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "helm-charts",
+                "models",
+                "resources",
+                "collections"
+              ],
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact name",
+            "in": "path",
+            "name": "artifact-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLifecycleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "The artifact or collection does not exist, or the API is disabled"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Internal Error"
+          }
+        },
+        "security": [
+          {
+            "ssa": [
+              "kas",
+              "publishArtifact",
+              "publishCollection"
+            ]
+          }
+        ],
+        "summary": "Update artifact lifecycle",
+        "tags": [
+          "Publish"
+        ],
+        "x-ssa-scopes": [
+          "publishCollection",
+          "publishArtifact",
+          "kas"
+        ]
+      }
+    },
     "/v1/org/{org-name}/{artifact-type}/{artifact-name}/release-type": {
       "put": {
         "description": "Updates the release type (for example GA, EA, beta) of an artifact version within the specified organization and optional team.",
@@ -38126,7 +39350,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -38271,7 +39496,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -38402,7 +39628,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -38553,7 +39780,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -38684,7 +39912,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -38793,6 +40022,146 @@
         ]
       }
     },
+    "/v1/org/{org-name}/{artifact-type}/{artifact-name}/support": {
+      "patch": {
+        "description": "Partially updates the support fields of a model, resource, helm chart, or collection. An omitted key is left unchanged and an empty value removes the key. Every item needs a value, keys must be unique, and the stored support fields can have at most 50 keys. endOfSupportDate, endOfLifeDate, and endOfAvailabilityDate must be UTC dates in the form yyyy-MM-ddTHH:mm:ss.SSSZ, and endOfSupportDate requires an artifactReleaseType of FEATURE, PRODUCTION, or LTSB. Collections require the publishCollection scope; other artifacts require publishArtifact.",
+        "operationId": "updateArtifactSupport",
+        "parameters": [
+          {
+            "description": "Organization name",
+            "in": "path",
+            "name": "org-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 255,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact type",
+            "in": "path",
+            "name": "artifact-type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "helm-charts",
+                "models",
+                "resources",
+                "collections"
+              ],
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Artifact name",
+            "in": "path",
+            "name": "artifact-name",
+            "required": true,
+            "schema": {
+              "format": "UTF-8",
+              "maxLength": 262144,
+              "minLength": 0,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSupportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "The artifact or collection does not exist, or the API is disabled"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            },
+            "description": "Internal Error"
+          }
+        },
+        "security": [
+          {
+            "ssa": [
+              "kas",
+              "publishArtifact",
+              "publishCollection"
+            ]
+          }
+        ],
+        "summary": "Update artifact support",
+        "tags": [
+          "Publish"
+        ],
+        "x-ssa-scopes": [
+          "publishCollection",
+          "publishArtifact",
+          "kas"
+        ]
+      }
+    },
     "/v1/org/{org-name}/{artifact-type}/{artifact-name}/terms-of-service": {
       "put": {
         "description": "Update artifact terms of service",
@@ -38827,7 +40196,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -38972,7 +40342,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -39119,7 +40490,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -39441,7 +40813,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -39638,7 +41011,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -39782,7 +41156,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -40109,7 +41484,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -40255,7 +41631,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -40400,7 +41777,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -40547,7 +41925,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -40704,7 +42083,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -40883,7 +42263,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -41025,7 +42406,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -41167,7 +42549,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -41309,7 +42692,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -41462,7 +42846,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -41603,7 +42988,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -41747,7 +43133,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -41889,7 +43276,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -42031,7 +43419,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -42176,7 +43565,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -42343,7 +43733,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -42473,7 +43864,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -42603,7 +43995,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -42733,7 +44126,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -42874,7 +44268,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -43003,7 +44398,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -43135,7 +44531,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -43265,7 +44662,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -43395,7 +44793,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -45435,6 +46834,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -45999,6 +47407,15 @@
             "description": "Remove unresolved labels",
             "in": "query",
             "name": "remove-unresolved-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -46698,6 +48115,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -47266,6 +48692,15 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -47830,7 +49265,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -47958,7 +49394,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -48170,7 +49607,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -48378,7 +49816,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -48411,6 +49850,15 @@
             "description": "Remove unresolved labels",
             "in": "query",
             "name": "remove-unresolved-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -48509,7 +49957,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -48633,7 +50082,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -48810,7 +50260,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -48947,7 +50398,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -49096,7 +50548,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -49232,7 +50685,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -49369,7 +50823,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -49508,7 +50963,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -49565,6 +51021,15 @@
             "description": "Remove unresolved labels",
             "in": "query",
             "name": "remove-unresolved-labels",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Include the lifecycle state label in labels",
+            "in": "query",
+            "name": "include-lifecycle-labels",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -49663,7 +51128,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -49799,7 +51265,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -49976,7 +51443,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -50125,7 +51593,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -50298,7 +51767,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -50434,7 +51904,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -50583,7 +52054,8 @@
                 "PLAYBOOK",
                 "AGENT",
                 "API",
-                "SKILL"
+                "SKILL",
+                "PLUGIN"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -50748,7 +52220,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -50868,7 +52341,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -51002,7 +52476,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,
@@ -51134,7 +52609,8 @@
                 "blueprints",
                 "apis",
                 "playbooks",
-                "skills"
+                "skills",
+                "plugins"
               ],
               "format": "UTF-8",
               "maxLength": 262144,

@@ -9,7 +9,7 @@ keywords:
   - infrastructure_as_code
   - configuration_as_data
   - cloud inventory
-description: Query, deploy and manage nvidia resources using SQL
+description: "Query, deploy and manage the encryption_keys resource in the nvidia private_registry service using SQL"
 custom_edit_url: null
 image: /img/stackql-nvidia-provider-featured-image.png
 ---
@@ -65,7 +65,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="artifact_type" /></td>
     <td><code>string</code></td>
-    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL) (wire: artifactType)</td>
+    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL, PLUGIN) (wire: artifactType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
@@ -99,7 +99,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="artifact_type" /></td>
     <td><code>string</code></td>
-    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL) (wire: artifactType)</td>
+    <td>Artifact type (MODEL, MODEL_SCRIPT, HELM_CHART, REPOSITORY, COLLECTION, ENDPOINT, BLUEPRINT, PLAYBOOK, AGENT, API, SKILL, PLUGIN) (wire: artifactType)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
