@@ -6,7 +6,7 @@
         "docsPage": "https://docs.nvidia.com/nvcf/api",
         "openapi": "3.1.0",
         "title": "Cloud Functions",
-        "specVersion": "2.266.5"
+        "specVersion": "2.268.5"
       }
     },
     "ngc_models.json": {
@@ -32,7 +32,7 @@
         "explorerName": "KASv1 API (Deprecated)",
         "openapi": "3.0.1",
         "title": "NGC API Documentation",
-        "specVersion": "v3.250.23"
+        "specVersion": "v3.250.24"
       }
     }
   },

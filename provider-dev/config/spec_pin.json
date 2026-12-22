@@ -8,13 +8,13 @@
   "sources": {
     "nvcf_openapi.json": {
       "url": "https://api.nvcf.nvidia.com/v3/openapi",
-      "fetched": "2026-12-16",
-      "sha256": "bf92a952c08e776f49e1fe6851ace976eb65bdcac3c2326cc84ab3f89bac5a21",
-      "bytes": 204311,
+      "fetched": "2026-12-22",
+      "sha256": "8cf8f451a4c3505532dafd507f95f59e900460595debc595ca439b041b5bdeca",
+      "bytes": 205048,
       "docsPage": "https://docs.nvidia.com/nvcf/api",
       "openapi": "3.1.0",
       "title": "Cloud Functions",
-      "specVersion": "2.266.5",
+      "specVersion": "2.268.5",
       "decision": {
         "canonicalSource": "The OpenAPI Spec link on the NVCF API documentation page (docsPage) resolves to this URL, served by the NVCF API itself. A companion Postman collection is referenced from the same documentation set.",
         "hostSplit": "The spec declares a single server (https://api.nvcf.nvidia.com) but the NVCF documentation (cloud-functions user guide, API page) states the primary domain for function management is api.ngc.nvidia.com and the NVCF domain for function invocation and queue details is api.nvcf.nvidia.com. Hosts are carried per operation group; the per-operation assignment with evidence is recorded in endpoint_inventory.csv.",
@@ -23,7 +23,7 @@
     },
     "ngc_models.json": {
       "url": "https://models.ngc.nvidia.com/v3/openapi",
-      "fetched": "2026-12-16",
+      "fetched": "2026-12-22",
       "sha256": "02168dfc9b02ef16e324cb134bb6c6e10d9a5825cd23e131b62625bbc19d5ab1",
       "bytes": 1461163,
       "explorer": "https://docs.ngc.nvidia.com/api/",
@@ -34,14 +34,14 @@
     },
     "ngc_kas.json": {
       "url": "https://api.ngc.nvidia.com/v3/api-docs",
-      "fetched": "2026-12-16",
-      "sha256": "d64db57b4982e705e20eb6b182bd7e16120aa1725e6309348425e0a9b47dc89c",
+      "fetched": "2026-12-22",
+      "sha256": "299046a62dff70138458313249742ca55a80f6210c6160297e0125703cb597bd",
       "bytes": 175040,
       "explorer": "https://docs.ngc.nvidia.com/api/",
       "explorerName": "KASv1 API (Deprecated)",
       "openapi": "3.0.1",
       "title": "NGC API Documentation",
-      "specVersion": "v3.250.23"
+      "specVersion": "v3.250.24"
     }
   },
   "ngcSdk": {
@@ -52,6 +52,6 @@
     "derived": "ngc_sdk_schemas.json",
     "derivedSha256": "faa443aa2e6394370b18bab2a7368f8e85a72e56a4f9a87b5d1d41b5337ca3ea",
     "classes": 149,
-    "fetched": "2026-12-16"
+    "fetched": "2026-12-22"
   }
 }

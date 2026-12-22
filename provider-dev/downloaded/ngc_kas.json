@@ -1184,7 +1184,7 @@
       "url": "https://www.nvidia.com/en-us/legal_info"
     },
     "title": "NGC API Documentation",
-    "version": "v3.250.23"
+    "version": "v3.250.24"
   },
   "openapi": "3.0.1",
   "paths": {

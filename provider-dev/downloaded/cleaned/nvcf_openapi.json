@@ -1563,6 +1563,20 @@
         },
         "type": "object"
       },
+      "InputRateCalibrationDto": {
+        "description": "Input token rate calibration of new workers.",
+        "properties": {
+          "enabled": {
+            "description": "When true, each new worker measures its models' input token rate before it takes traffic, instead of starting at a fixed rate; this adds startup time.",
+            "example": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "type": "object"
+      },
       "InstanceDto": {
         "description": "Data Transfer Object(DTO) representing an instance",
         "properties": {
@@ -1996,6 +2010,10 @@
       "LlmInvocationConfigDto": {
         "description": "Function-level LLM invocation configuration.",
         "properties": {
+          "inputRateCalibration": {
+            "$ref": "#/components/schemas/InputRateCalibrationDto",
+            "description": "Input token rate calibration of new workers."
+          },
           "priority": {
             "$ref": "#/components/schemas/PriorityDto",
             "description": "Function-level request priority configuration."
@@ -2582,6 +2600,7 @@
             "format": "UTF-8",
             "maxLength": 262144,
             "minLength": 1,
+            "pattern": "(?U)^[^\\s${}]+$",
             "type": "string"
           },
           "protocol": {
@@ -2926,7 +2945,7 @@
     },
     "termsOfService": "https://www.nvidia.com/en-us/legal_info",
     "title": "Cloud Functions",
-    "version": "2.266.5"
+    "version": "2.268.5"
   },
   "openapi": "3.1.0",
   "paths": {

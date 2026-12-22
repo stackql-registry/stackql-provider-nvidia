@@ -648,6 +648,8 @@ function
       description: |
         Optional function-level LLM invocation configuration. Only valid for LLM-type functions.
       value:
+        inputRateCalibration:
+          enabled: {{ enabled }}
         priority:
           defaultPriority: {{ defaultPriority }}
           perAccountPriority: "{{ perAccountPriority }}"

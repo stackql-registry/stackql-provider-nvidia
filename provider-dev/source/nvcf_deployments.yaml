@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: NVIDIA Cloud Functions - Deployments
   description: 'NVCF deployments and GPU specifications, cluster groups and GPU inventory, registry credentials and telemetry endpoints (source: the published NVCF OpenAPI specification; served from api.ngc.nvidia.com).'
-  version: 2.266.5
+  version: 2.268.5
 paths:
   /v2/nvcf/clusterGroups:
     get:
@@ -731,6 +731,7 @@ components:
           format: UTF-8
           maxLength: 262144
           minLength: 1
+          pattern: (?U)^[^\s${}]+$
           type: string
         protocol:
           description: Protocol used for communication
@@ -1710,6 +1711,9 @@ components:
     LlmInvocationConfigDto:
       description: Function-level LLM invocation configuration.
       properties:
+        inputRateCalibration:
+          $ref: '#/components/schemas/InputRateCalibrationDto'
+          description: Input token rate calibration of new workers.
         priority:
           $ref: '#/components/schemas/PriorityDto'
           description: Function-level request priority configuration.
@@ -1944,6 +1948,16 @@ components:
           maxLength: 262144
           minLength: 0
           type: string
+      type: object
+    InputRateCalibrationDto:
+      description: Input token rate calibration of new workers.
+      properties:
+        enabled:
+          description: When true, each new worker measures its models' input token rate before it takes traffic, instead of starting at a fixed rate; this adds startup time.
+          example: true
+          type: boolean
+      required:
+        - enabled
       type: object
     PriorityDto:
       description: Function-level request priority. Lower value is higher priority, 0 is highest.
