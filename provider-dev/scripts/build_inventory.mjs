@@ -249,10 +249,10 @@ function classifyNvcf(p, verb, op) {
       if (p === '/v2/nvcf/functions/{function_id}/versions' && verb === 'post') return r('nvcf_functions', 'function_versions', 'create', 'insert');
       if (p === '/v2/nvcf/functions/{function_id}/versions/{function_version_id}') {
         if (verb === 'get') return r('nvcf_functions', 'function_versions', 'get', 'select');
-        if (verb === 'put') return r('nvcf_functions', 'function_versions', 'update', 'update', 'PUT semantics unverified (keycloak rule): update until field-drop evidence');
+        if (verb === 'put') return r('nvcf_functions', 'function_versions', 'replace', 'replace', 'PUT -> REPLACE (fleet rule 2026-12-22: a property-modifying PUT is REPLACE, never UPDATE)');
         if (verb === 'delete') return r('nvcf_functions', 'function_versions', 'delete', 'delete');
       }
-      if (p.startsWith('/v2/nvcf/metadata/')) return r('nvcf_functions', 'function_metadata', 'update', 'update', 'PUT semantics unverified');
+      if (p.startsWith('/v2/nvcf/metadata/')) return r('nvcf_functions', 'function_metadata', 'replace', 'replace', 'PUT -> REPLACE (fleet rule 2026-12-22: a property-modifying PUT is REPLACE, never UPDATE)');
     },
     // NVCF 2.266.5: the function versions the bearer token can invoke
     // ({functions: [{id, versionId}]}); 'list_functions' scope, so the
@@ -279,7 +279,7 @@ function classifyNvcf(p, verb, op) {
       if (p.includes('/gpu-specifications/')) return r('nvcf_deployments', 'deployment_gpu_specs', 'update', 'update');
       if (verb === 'get') return r('nvcf_deployments', 'deployments', 'get', 'select');
       if (verb === 'post') return r('nvcf_deployments', 'deployments', 'create', 'insert');
-      if (verb === 'put') return r('nvcf_deployments', 'deployments', 'update', 'update', 'PUT semantics unverified');
+      if (verb === 'put') return r('nvcf_deployments', 'deployments', 'replace', 'replace', 'PUT -> REPLACE (fleet rule 2026-12-22: a property-modifying PUT is REPLACE, never UPDATE)');
       if (verb === 'delete') return r('nvcf_deployments', 'deployments', 'delete', 'delete');
     },
     'Cluster Groups and GPUs': () => r('nvcf_deployments', 'cluster_groups', 'list', 'select'),
@@ -298,11 +298,11 @@ function classifyNvcf(p, verb, op) {
       if (verb === 'delete') return r('nvcf_deployments', 'telemetries', 'delete', 'delete');
     },
     'User Secret Management': () => {
-      if (p.includes('/secrets/functions/')) return r('nvcf_functions', 'function_secrets', 'update', 'update', 'PUT semantics unverified');
-      if (p.includes('/secrets/telemetries/')) return r('nvcf_deployments', 'telemetry_secrets', 'update', 'update', 'PUT semantics unverified');
+      if (p.includes('/secrets/functions/')) return r('nvcf_functions', 'function_secrets', 'replace', 'replace', 'PUT -> REPLACE (fleet rule 2026-12-22: a property-modifying PUT is REPLACE, never UPDATE)');
+      if (p.includes('/secrets/telemetries/')) return r('nvcf_deployments', 'telemetry_secrets', 'replace', 'replace', 'PUT -> REPLACE (fleet rule 2026-12-22: a property-modifying PUT is REPLACE, never UPDATE)');
     },
     'User Ratelimit Management': () => {
-      if (verb === 'put') return r('nvcf_functions', 'function_ratelimits', 'update', 'update', 'PUT semantics unverified');
+      if (verb === 'put') return r('nvcf_functions', 'function_ratelimits', 'replace', 'replace', 'PUT -> REPLACE (fleet rule 2026-12-22: a property-modifying PUT is REPLACE, never UPDATE)');
       if (verb === 'delete') return r('nvcf_functions', 'function_ratelimits', 'delete', 'delete');
     },
     'Queue Details': () => {
@@ -590,7 +590,7 @@ function classifyModelsCore(p, verb, op) {
     if (p === '/v2/org/{org_name}/{artifact_type}/{artifact_name}') {
       if (verb === 'get') return r('private_registry', 'artifacts', 'get', 'select');
       if (verb === 'patch') return r('private_registry', 'artifacts', 'update', 'update');
-      if (verb === 'put') return r('private_registry', 'artifacts', 'replace', 'replace', 'PUT with a PATCH twin - proposed replace, semantics unverified (keycloak rule)');
+      if (verb === 'put') return r('private_registry', 'artifacts', 'replace', 'replace', 'PUT with a PATCH twin: PATCH is update, PUT is replace (fleet rule 2026-12-22)');
       if (verb === 'delete') return r('private_registry', 'artifacts', 'delete', 'delete');
     }
     if (p.endsWith('/catalog/flags')) return r('private_registry', 'artifact_catalog_flags', 'get', 'select');
@@ -638,7 +638,7 @@ function classifyModelsCore(p, verb, op) {
     if (p.endsWith('/purge')) return r('private_registry', 'artifacts', 'purge', 'exec', 'kept off DELETE: same path-param signature as artifacts.delete');
     if (/\{artifact_type\}\/\{artifact_name\}\/spec$/.test(p)) {
       if (verb === 'get') return r('private_registry', 'artifact_specs', 'get', 'select');
-      if (verb === 'put') return r('private_registry', 'artifact_specs', 'update', 'update', 'PUT semantics unverified');
+      if (verb === 'put') return r('private_registry', 'artifact_specs', 'replace', 'replace', 'PUT -> REPLACE (fleet rule 2026-12-22: a property-modifying PUT is REPLACE, never UPDATE)');
       if (verb === 'delete') return r('private_registry', 'artifact_specs', 'delete', 'delete');
     }
     if (/\{artifact_type\}\/spec$/.test(p) && verb === 'post') return r('private_registry', 'artifact_specs', 'create', 'insert');

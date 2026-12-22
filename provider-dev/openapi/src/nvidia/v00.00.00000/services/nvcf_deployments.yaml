@@ -2099,7 +2099,7 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2133,11 +2133,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/deployments/methods/get_by_id'
         insert:
           - $ref: '#/components/x-stackQL-resources/deployments/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/deployments/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/deployments/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/deployments/methods/replace'
     deployment_gpu_specs:
       id: nvidia.nvcf_deployments.deployment_gpu_specs
       name: deployment_gpu_specs
@@ -2250,7 +2250,7 @@ components:
       name: telemetry_secrets
       title: Telemetry Secrets
       methods:
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -2264,10 +2264,10 @@ components:
       sqlVerbs:
         select: []
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/telemetry_secrets/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/telemetry_secrets/methods/replace'
     telemetries:
       id: nvidia.nvcf_deployments.telemetries
       name: telemetries

@@ -203,15 +203,15 @@ The following methods are available for this resource:
     <td>Create AI Playground for artifactType</td>
 </tr>
 <tr>
-    <td><a href="#update_by_team"><CopyableCode code="update_by_team" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace_by_team"><CopyableCode code="replace_by_team" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-team_name"><code>team_name</code></a>, <a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a></td>
     <td></td>
     <td>Update AI Playground for artifactType</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-artifact_type"><code>artifact_type</code></a>, <a href="#parameter-artifact_name"><code>artifact_name</code></a></td>
     <td></td>
     <td>Update AI Playground for artifactType</td>
@@ -434,21 +434,21 @@ updated_date
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update_by_team"
+    defaultValue="replace_by_team"
     values={[
-        { label: 'update_by_team', value: 'update_by_team' },
-        { label: 'update', value: 'update' }
+        { label: 'replace_by_team', value: 'replace_by_team' },
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update_by_team">
+<TabItem value="replace_by_team">
 
 Update AI Playground for artifactType
 
 ```sql
-UPDATE nvidia.private_registry.artifact_specs
+REPLACE nvidia.private_registry.artifact_specs
 SET 
 attributes = '{{ attributes }}',
 nvcf_function_id = '{{ nvcf_function_id }}',
@@ -470,12 +470,12 @@ open_api_spec,
 updated_date;
 ```
 </TabItem>
-<TabItem value="update">
+<TabItem value="replace">
 
 Update AI Playground for artifactType
 
 ```sql
-UPDATE nvidia.private_registry.artifact_specs
+REPLACE nvidia.private_registry.artifact_specs
 SET 
 attributes = '{{ attributes }}',
 nvcf_function_id = '{{ nvcf_function_id }}',
