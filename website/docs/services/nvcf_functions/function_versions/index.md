@@ -376,8 +376,8 @@ The following methods are available for this resource:
     <td>Creates a version of the specified function within the authenticated NVIDIA  Cloud Account. If the function is public, then Account Admin cannot create  a version. Requires a bearer token with 'register_function' scope in the  HTTP Authorization header. </td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-function_id"><code>function_id</code></a>, <a href="#parameter-function_version_id"><code>function_version_id</code></a></td>
     <td></td>
     <td>Updates mutable fields of the specified function version within the authenticated NVIDIA Cloud Account. The current request payload supports tags updates, rate limit updates, and model-specific LLM config updates. Requires a bearer token with 'update_function' scope in the HTTP Authorization header. </td>
@@ -712,20 +712,20 @@ function
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates mutable fields of the specified function version within the authenticated NVIDIA Cloud Account. The current request payload supports tags updates, rate limit updates, and model-specific LLM config updates. Requires a bearer token with 'update_function' scope in the HTTP Authorization header. 
 
 ```sql
-UPDATE nvidia.nvcf_functions.function_versions
+REPLACE nvidia.nvcf_functions.function_versions
 SET 
 llm_invocation_config = '{{ llm_invocation_config }}',
 model_updates = '{{ model_updates }}',

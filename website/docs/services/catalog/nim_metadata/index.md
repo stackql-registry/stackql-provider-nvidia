@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-team"><code>team</code></a>, <a href="#parameter-nim_name"><code>nim_name</code></a>, <a href="#parameter-tag"><code>tag</code></a></td>
     <td></td>
-    <td>Registers NIM profile metadata for the given team, NIM name, and tag. This is a placeholder that validates the supplied profiles and echoes the provided fields back to the caller.&lt;br /&gt;SSA: requires the following scope `createNimMetadata`&lt;br /&gt;</td>
+    <td>Registers NIM profile metadata for the given team, NIM name, and tag. This is a placeholder that validates the supplied profiles and echoes the provided fields back to the caller.<br />SSA: requires the following scope `createNimMetadata`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -102,7 +102,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create">
 
-Registers NIM profile metadata for the given team, NIM name, and tag. This is a placeholder that validates the supplied profiles and echoes the provided fields back to the caller.&lt;br /&gt;SSA: requires the following scope `createNimMetadata`&lt;br /&gt;
+Registers NIM profile metadata for the given team, NIM name, and tag. This is a placeholder that validates the supplied profiles and echoes the provided fields back to the caller.<br />SSA: requires the following scope `createNimMetadata`<br />
 
 ```sql
 INSERT INTO nvidia.catalog.nim_metadata (

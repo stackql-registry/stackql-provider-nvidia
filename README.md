@@ -111,7 +111,8 @@ make mappings          # regenerate all_services.csv from scratch and apply the 
 | GET collection | `SELECT` | `<resource>.list` (objectKey per envelope: `$.models`, `$.functions`, `$.clusterGroups`, ...) |
 | GET single | `SELECT` | `<resource>.get` (entity envelopes unwrapped: `$.model`, `$.function`, `$.user`, ...) |
 | POST create | `INSERT` | `<resource>.create` |
-| PATCH / PUT update | `UPDATE` (PUT with a PATCH twin: `REPLACE`) | `<resource>.update` / `replace` |
+| PATCH update | `UPDATE` | `<resource>.update` |
+| PUT update | `REPLACE` | `<resource>.replace` |
 | DELETE | `DELETE` | `<resource>.delete` |
 | team-scoped registry twins | same verb | `<resource>.<method>_by_team` |
 | function sharing add / remove / set | `INSERT` / `DELETE` / `REPLACE` | `nvcf_functions.authorizations` - grants-as-data |

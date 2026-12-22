@@ -51,8 +51,8 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-function_id"><code>function_id</code></a>, <a href="#parameter-function_version_id"><code>function_version_id</code></a></td>
     <td></td>
     <td>Deprecated: use PUT /v2/nvcf/functions/&#123;functionId&#125;/versions/&#123;functionVersionId&#125; to update tags, rate limit, model-specific LLM config, and other mutable function fields. This legacy endpoint updates the same mutable function version fields for the authenticated NVIDIA Cloud Account and requires a bearer token with 'update_function' scope in the HTTP Authorization header. </td>
@@ -86,20 +86,20 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tbody>
 </table>
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Deprecated: use PUT /v2/nvcf/functions/&#123;functionId&#125;/versions/&#123;functionVersionId&#125; to update tags, rate limit, model-specific LLM config, and other mutable function fields. This legacy endpoint updates the same mutable function version fields for the authenticated NVIDIA Cloud Account and requires a bearer token with 'update_function' scope in the HTTP Authorization header. 
 
 ```sql
-UPDATE nvidia.nvcf_functions.function_metadata
+REPLACE nvidia.nvcf_functions.function_metadata
 SET 
 llm_invocation_config = '{{ llm_invocation_config }}',
 model_updates = '{{ model_updates }}',
